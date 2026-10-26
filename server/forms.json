@@ -53,7 +53,7 @@
         "required": true
       }
     ],
-    "success": "Request received. The KNCCI Dubai Chapter team will review your details.",
+    "success": "Request received. The KNCCI Dubai Pavilion team will review your details.",
     "notificationInboxEnv": "KNCCI_REQUEST_INBOX",
     "replyToField": "email"
   },
@@ -157,7 +157,7 @@
         "required": true
       }
     ],
-    "success": "Request received. The KNCCI Dubai Chapter team will review your details.",
+    "success": "Request received. The KNCCI Dubai Pavilion team will review your details.",
     "notificationInboxEnv": "KNCCI_REQUEST_INBOX",
     "replyToField": "email"
   },
@@ -233,7 +233,7 @@
         "required": false
       }
     ],
-    "success": "Request received. The KNCCI Dubai Chapter team will review your details.",
+    "success": "Request received. The KNCCI Dubai Pavilion team will review your details.",
     "notificationInboxEnv": "KNCCI_REQUEST_INBOX",
     "replyToField": "email"
   },
@@ -315,7 +315,7 @@
         "required": true
       }
     ],
-    "success": "Request received. The KNCCI Dubai Chapter team will review your details.",
+    "success": "Request received. The KNCCI Dubai Pavilion team will review your details.",
     "notificationInboxEnv": "KNCCI_REQUEST_INBOX",
     "replyToField": "email"
   }

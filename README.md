@@ -1,4 +1,4 @@
-# KNCCI Dubai Chapter
+# KNCCI Dubai Pavilion
 
 Astro + TypeScript + custom CSS frontend; PHP + PDO MySQL enquiry backend; Resend notification worker. Built against the approved editable Penpot Chamber Editorial design.
 

@@ -4,14 +4,14 @@ const { simple = false } = Astro.props;
 ---
 
 <header class="site-header container">
-  <a class="brand" href="/" aria-label="KNCCI Dubai Chapter home">
+  <a class="brand" href="/" aria-label="KNCCI Dubai Pavilion home">
     <img src="/assets/kncci-logo.png" width="110" height="54" alt="KNCCI" />
-    <span>Dubai Chapter</span>
+    <span>Dubai Pavilion</span>
   </a>
   {simple ? (
-    <a class="back-link" href="/" aria-label="Back to chapter">
+    <a class="back-link" href="/" aria-label="Back to pavilion">
       <Icon name="arrow-left" />
-      <span>Back to chapter</span>
+      <span>Back to pavilion</span>
     </a>
   ) : (
     <>
@@ -22,9 +22,9 @@ const { simple = false } = Astro.props;
         <a
           class="profile-link"
           href="/assets/kncci-dubai-chapter-profile.pdf"
-          download="KNCCI-Dubai-Chapter-Profile.pdf"
+          download="KNCCI-Dubai-Pavilion-Profile.pdf"
         >
-          Download Chapter Profile <Icon name="download-simple" />
+          Download Pavilion Profile <Icon name="download-simple" />
         </a>
       </nav>
       <button
@@ -39,17 +39,17 @@ const { simple = false } = Astro.props;
       <dialog
         id="mobile-menu"
         class="mobile-menu"
-        aria-label="Chapter navigation"
+        aria-label="Pavilion navigation"
       >
         <div class="menu-heading">
-          <a class="brand" href="/" aria-label="KNCCI Dubai Chapter home">
+          <a class="brand" href="/" aria-label="KNCCI Dubai Pavilion home">
             <img
               src="/assets/kncci-logo.png"
               width="96"
               height="47"
               alt="KNCCI"
             />
-            <span>Dubai Chapter</span>
+            <span>Dubai Pavilion</span>
           </a>
           <button
             type="button"
@@ -72,9 +72,9 @@ const { simple = false } = Astro.props;
           <a
             class="button button--primary"
             href="/assets/kncci-dubai-chapter-profile.pdf"
-            download="KNCCI-Dubai-Chapter-Profile.pdf"
+            download="KNCCI-Dubai-Pavilion-Profile.pdf"
           >
-            Download Chapter Profile <Icon name="download-simple" />
+            Download Pavilion Profile <Icon name="download-simple" />
           </a>
         </nav>
       </dialog>
