@@ -1,0 +1,83 @@
+---
+import Icon from './Icon.astro';
+const { simple = false } = Astro.props;
+---
+
+<header class="site-header container">
+  <a class="brand" href="/" aria-label="KNCCI Dubai Chapter home">
+    <img src="/assets/kncci-logo.png" width="110" height="54" alt="KNCCI" />
+    <span>Dubai Chapter</span>
+  </a>
+  {simple ? (
+    <a class="back-link" href="/" aria-label="Back to chapter">
+      <Icon name="arrow-left" />
+      <span>Back to chapter</span>
+    </a>
+  ) : (
+    <>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="/#benefits">Benefits</a>
+        <a href="/#membership">Membership</a>
+        <a href="/#export-support">Export Support</a>
+        <a
+          class="profile-link"
+          href="/assets/kncci-dubai-chapter-profile.pdf"
+          download="KNCCI-Dubai-Chapter-Profile.pdf"
+        >
+          Download Chapter Profile <Icon name="download-simple" />
+        </a>
+      </nav>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+      >
+        <Icon name="list" />
+      </button>
+      <dialog
+        id="mobile-menu"
+        class="mobile-menu"
+        aria-label="Chapter navigation"
+      >
+        <div class="menu-heading">
+          <a class="brand" href="/" aria-label="KNCCI Dubai Chapter home">
+            <img
+              src="/assets/kncci-logo.png"
+              width="96"
+              height="47"
+              alt="KNCCI"
+            />
+            <span>Dubai Chapter</span>
+          </a>
+          <button
+            type="button"
+            class="menu-close"
+            aria-label="Close navigation"
+          >
+            <Icon name="x" />
+          </button>
+        </div>
+        <nav aria-label="Mobile navigation">
+          <a href="/#benefits">
+            Benefits <Icon name="arrow-up-right" />
+          </a>
+          <a href="/#membership">
+            Membership <Icon name="arrow-up-right" />
+          </a>
+          <a href="/#export-support">
+            Export Support <Icon name="arrow-up-right" />
+          </a>
+          <a
+            class="button button--primary"
+            href="/assets/kncci-dubai-chapter-profile.pdf"
+            download="KNCCI-Dubai-Chapter-Profile.pdf"
+          >
+            Download Chapter Profile <Icon name="download-simple" />
+          </a>
+        </nav>
+      </dialog>
+    </>
+  )}
+</header>

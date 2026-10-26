@@ -1,0 +1,262 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Button from '../components/Button.astro';
+import copy from '../data/content.json';
+const stages = [
+  ['Buyer checks', 'Review the buyer and transaction details.'],
+  ['Payment security', 'Arrange suitable protection options before shipping.'],
+  ['Documentation', 'Prepare and review shipment documents.'],
+  ['Storage & clearance', 'Coordinate capacity and destination clearance.'],
+  ['Delivery follow-up', 'Coordinate delivery and shipment updates.'],
+];
+const termsLabels = [
+  'Registration & service charges',
+  'Customs fees & exclusions',
+  'Service & payment limitations',
+];
+---
+
+<Layout>
+  <Header />
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <picture class="hero-backdrop">
+        <source
+          type="image/webp"
+          srcset="/assets/hero-960.webp 960w, /assets/hero-1536.webp 1536w"
+          sizes="100vw"
+        />
+        <img
+          src="/assets/hero-1536.webp"
+          width="1536"
+          height="1024"
+          alt=""
+          fetchpriority="high"
+          decoding="async"
+        />
+      </picture>
+      <div class="hero-content">
+        <p class="eyebrow">KNCCI DUBAI CHAPTER</p>
+        <h1 id="hero-title">
+          Your Gateway to
+          <br class="desktop-break" /> UAE and Gulf Markets
+        </h1>
+        <p class="hero-tagline">{copy.tagline}</p>
+        <div class="actions">
+          <Button href="/register/" label="Register Free" />
+          <Button
+            href="/export-consultation/"
+            label="Request an Export Consultation"
+            variant="secondary"
+          />
+        </div>
+      </div>
+    </section>
+    <section
+      class="intro container section-space"
+      aria-label="Exporter support"
+    >
+      <div class="intro-image reveal">
+        <img
+          src="/assets/packing-800.webp"
+          srcset="/assets/packing-480.webp 480w, /assets/packing-800.webp 800w"
+          sizes="(max-width:767px) 90vw, 32vw"
+          alt="Kenyan produce being prepared and packed for export"
+          width="800"
+          height="600"
+          loading="lazy"
+        />
+      </div>
+      <div class="intro-copy reveal">
+        <p class="eyebrow">CONNECTED SUPPORT</p>
+        {copy.intro.map((p) => (
+          <p>{p}</p>
+        ))}
+      </div>
+    </section>
+    <section id="membership" class="container membership section-space">
+      <p class="eyebrow reveal">EXPORTER MEMBERSHIP</p>
+      <h2 class="section-title reveal">{copy.membershipHeading}</h2>
+      <div class="plans">
+        <article class="plan plan--basic reveal">
+          <div class="plan-top">
+            <div class="plan-identity">
+              <h3 aria-label={copy.basic[0]}>Basic</h3>
+              <span class="eyebrow">FREE REGISTRATION</span>
+            </div>
+            <div class="discount">
+              <strong>
+                10<span>%</span>
+              </strong>
+              <span>eligible service discounts</span>
+            </div>
+          </div>
+          <p class="plan-promise">Start your export journey</p>
+          <p>{copy.basic[1]}</p>
+          <p class="plan-ideal">{copy.basic[2]}</p>
+          <Button href="/register/" label="Register Free" />
+        </article>
+        <article class="plan plan--prime reveal">
+          <div class="plan-top">
+            <div class="plan-identity">
+              <h3 aria-label={copy.prime[0]}>Prime</h3>
+              <span class="eyebrow">ENHANCED EXPORTER SUPPORT</span>
+            </div>
+            <div class="discount">
+              <strong>
+                40<span>%</span>
+              </strong>
+              <span>eligible service discounts</span>
+            </div>
+          </div>
+          <p class="plan-promise">Get more support from shipment to payment</p>
+          <p>{copy.prime[1]}</p>
+          <p class="plan-ideal">{copy.prime[2]}</p>
+          <div class="gold-note">
+            <p>{copy.prime[3]}</p>
+          </div>
+          <div class="actions">
+            <Button
+              href="/activate-gold/"
+              label="Activate Gold Benefits"
+              variant="white"
+            />
+            <Button
+              href="/apply-prime/"
+              label="Apply for Prime"
+              variant="outline"
+            />
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="journey container reveal" aria-labelledby="journey-title">
+      <h2 id="journey-title">Support across your transaction</h2>
+      <ol>
+        {stages.map(([name, description], i) => (
+          <li>
+            <span class="stage-marker">{i + 1}</span>
+            <h3>{name}</h3>
+            <p>{description}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="journey-note">
+        Support is tailored to your transaction. Payment protection requires a
+        separate approved arrangement.
+      </p>
+    </section>
+    <section id="benefits" class="comparison container section-space">
+      <p class="eyebrow reveal">THE COMPLETE BENEFITS</p>
+      <h2 class="section-title reveal">Compare your exporter benefits</h2>
+      <table>
+        <caption class="sr-only">
+          Basic and Prime exporter benefits, grouped by service category
+        </caption>
+        <colgroup>
+          <col class="benefit-col" />
+          <col />
+          <col class="prime-col" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">Exporter benefit</th>
+            <th scope="col">
+              Basic <span>Free registration</span>
+            </th>
+            <th scope="col">
+              Prime <span>Enhanced exporter support</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {copy.benefits.map((b) => (
+            <>
+              {b.category && (
+                <tr class="category">
+                  <th colspan="3" scope="colgroup">
+                    {b.category}
+                  </th>
+                </tr>
+              )}
+              <tr
+                class:list={[
+                  'benefit-row',
+                  {
+                    'discount-row': b.benefit === 'Eligible service discounts',
+                  },
+                ]}
+              >
+                <th scope="row">{b.benefit}</th>
+                <td>
+                  <span class="mobile-value-label">Basic</span>
+                  <span>{b.basic}</span>
+                </td>
+                <td>
+                  <span class="mobile-value-label">Prime</span>
+                  <span>{b.prime}</span>
+                </td>
+              </tr>
+            </>
+          ))}
+        </tbody>
+      </table>
+    </section>
+    <section
+      id="export-support"
+      class="support container reveal"
+      aria-labelledby="support-title"
+    >
+      <div class="support-visual">
+        <p class="eyebrow">BEFORE THE SHIPMENT</p>
+        <h2 id="support-title">{copy.supportHeading}</h2>
+        <div class="support-photo">
+          <img
+            src="/assets/coordination-900.webp"
+            srcset="/assets/coordination-480.webp 480w, /assets/coordination-900.webp 900w"
+            sizes="(max-width:767px) 90vw, 35vw"
+            alt="Logistics professionals reviewing a shipment on a tablet"
+            width="900"
+            height="675"
+            loading="lazy"
+          />
+        </div>
+      </div>
+      <div class="support-copy">
+        <p>{copy.consult}</p>
+        <div class="actions">
+          <Button
+            href="/export-consultation/"
+            label="Request an Export Consultation"
+            variant="white"
+          />
+          <Button
+            href="/service-quote/"
+            label="Get a Service Quote"
+            variant="outline"
+          />
+        </div>
+      </div>
+    </section>
+    <section
+      class="terms container section-space"
+      aria-labelledby="terms-title"
+    >
+      <h2 id="terms-title" class="section-title reveal">
+        {copy.termsHeading}
+      </h2>
+      <div class="terms-grid">
+        {copy.terms.map((p, i) => (
+          <article class="reveal">
+            <span class="term-rule" aria-hidden="true"></span>
+            <h3>{termsLabels[i]}</h3>
+            <p>{p}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

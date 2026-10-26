@@ -1,0 +1,144 @@
+{
+  "intro": [
+    "Growing your export business requires more than finding a buyer. You need reliable storage, customs clearance, delivery, clear contracts, and support in securing payment.",
+    "KNCCI Dubai Chapter connects Kenyan exporters with practical services to help them enter Gulf markets, manage shipments, and build lasting commercial relationships."
+  ],
+  "basic": [
+    "Basic: Start your export journey",
+    "Register free and access essential exporter support, market information, networking opportunities, and 10% discounts on eligible services.",
+    "Ideal for businesses exploring Gulf markets or exporting occasionally."
+  ],
+  "prime": [
+    "Prime: Get more support from shipment to payment",
+    "Access 40% discounts on eligible services, priority coordination, enhanced buyer verification, contract supervision, and payment-security support.",
+    "Ideal for exporters with regular shipments, perishable products, or growing Gulf market ambitions.",
+    "KNCCI Gold member? Verify your membership to activate your Prime benefits."
+  ],
+  "consult": "Share your product, buyer details, shipment size, destination, and payment terms. Our team will help you identify the support your transaction needs—from checking the buyer and reviewing documentation to coordinating storage and delivery.",
+  "terms": [
+    "Basic registration is free; storage, delivery, clearance, and other services are charged separately. Discounts apply to specified participating services against the published standard tariff.",
+    "Customs-clearance discounts apply to the clearance service fee. Duties, taxes, government charges, airline or shipping-line charges, and other third-party costs are excluded unless expressly included in your quotation.",
+    "Services depend on location, capacity, product requirements, and provider terms. Payment protection requires a separate approved arrangement; membership alone does not insure a shipment or guarantee buyer payment. Buyer introductions do not guarantee orders."
+  ],
+  "headline": "KNCCI Dubai Chapter — Your Gateway to UAE and Gulf Markets",
+  "tagline": "Export with confidence. Connect with buyers. Save on delivery.",
+  "membershipHeading": "Choose the support your business needs",
+  "supportHeading": "Involve us before you ship",
+  "termsHeading": "Membership and discount terms",
+  "benefits": [
+    {
+      "category": "Membership & access",
+      "benefit": "Membership eligibility",
+      "basic": "KNCCI Silver and other membership categories",
+      "prime": "Verified KNCCI Gold members; paid upgrades subject to chapter terms"
+    },
+    {
+      "category": "",
+      "benefit": "Eligible service discounts",
+      "basic": "10%",
+      "prime": "40%"
+    },
+    {
+      "category": "Storage, clearance & delivery",
+      "benefit": "Ambient storage",
+      "basic": "Discounted storage at participating facilities",
+      "prime": "Higher discount and priority reservations"
+    },
+    {
+      "category": "",
+      "benefit": "Cold and frozen storage",
+      "basic": "Discounted access, subject to availability",
+      "prime": "Higher discount and advance capacity planning"
+    },
+    {
+      "category": "",
+      "benefit": "Last-mile delivery",
+      "basic": "Discounted delivery through participating partners",
+      "prime": "Higher discount and priority scheduling"
+    },
+    {
+      "category": "",
+      "benefit": "Destination customs clearance",
+      "basic": "Discounted clearance service fees",
+      "prime": "Higher discount and dedicated coordination"
+    },
+    {
+      "category": "",
+      "benefit": "Freight consolidation",
+      "basic": "Access to shared shipment opportunities",
+      "prime": "Priority coordination and shipment planning"
+    },
+    {
+      "category": "",
+      "benefit": "Shipment visibility",
+      "basic": "Standard shipment updates",
+      "prime": "Coordinated tracking and exception follow-up"
+    },
+    {
+      "category": "Transaction & payment support",
+      "benefit": "Contract supervision",
+      "basic": "Standard review and transaction follow-up",
+      "prime": "Enhanced review, milestone monitoring, and follow-up"
+    },
+    {
+      "category": "",
+      "benefit": "Buyer verification",
+      "basic": "Access at member rates",
+      "prime": "Enhanced verification package within plan limits"
+    },
+    {
+      "category": "",
+      "benefit": "Payment protection support",
+      "basic": "Payment-risk guidance and access to protection options",
+      "prime": "Support arranging suitable payment-security or insurance options"
+    },
+    {
+      "category": "",
+      "benefit": "Export documentation",
+      "basic": "Standard checklist and guidance",
+      "prime": "Pre-shipment document review"
+    },
+    {
+      "category": "",
+      "benefit": "Claims and commercial disputes",
+      "basic": "Guidance on documents and referral options",
+      "prime": "Priority case coordination and recovery follow-up"
+    },
+    {
+      "category": "Market access & account support",
+      "benefit": "Kenya Pavilion and virtual showroom",
+      "basic": "Standard business listing",
+      "prime": "Featured listing and product promotion"
+    },
+    {
+      "category": "",
+      "benefit": "Buyer introductions",
+      "basic": "Invitations to relevant networking opportunities",
+      "prime": "Targeted introductions based on product and buyer requirements"
+    },
+    {
+      "category": "",
+      "benefit": "Trade missions and exhibitions",
+      "basic": "Member access to participating events",
+      "prime": "Priority invitations and eligible event discounts"
+    },
+    {
+      "category": "",
+      "benefit": "Export training",
+      "basic": "Group webinars and market updates",
+      "prime": "Additional practical clinics and advisory sessions"
+    },
+    {
+      "category": "",
+      "benefit": "Account support",
+      "basic": "Shared support desk",
+      "prime": "Dedicated account contact"
+    },
+    {
+      "category": "",
+      "benefit": "Market-entry planning",
+      "basic": "General UAE and Gulf market information",
+      "prime": "Tailored market-entry consultation"
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Icon from '../components/Icon.astro';
+import forms from '../data/forms.json';
+import { services, formDescriptions } from '../data/options';
+export function getStaticPaths() {
+  return forms.map((form) => ({
+    params: { form: form.route.slice(1) },
+    props: { form },
+  }));
+}
+const { form } = Astro.props;
+const autocomplete: Record<string, string> = {
+  contactName: 'name',
+  company: 'organization',
+  email: 'email',
+  telephone: 'tel',
+};
+---
+
+<Layout title={`${form.title} — KNCCI Dubai Chapter`}>
+  <Header simple />
+  <main id="main" class="form-page container">
+    <div class="form-shell">
+      <div class="form-heading">
+        <p class="eyebrow">
+          KNCCI DUBAI CHAPTER ·{' '}
+          {form.requestType === 'gold'
+            ? 'MEMBERSHIP VERIFICATION'
+            : 'EXPORTER SUPPORT'}
+        </p>
+        <h1>{form.title}</h1>
+        <p>{formDescriptions[form.requestType]}</p>
+      </div>
+      <form
+        id="request-form"
+        data-request-type={form.requestType}
+        data-success={form.success}
+        novalidate
+      >
+        <p class="required-note">
+          Fields marked <span aria-hidden="true">*</span> are required.
+        </p>
+        <div id="error-summary" class="error-summary" tabindex="-1" hidden>
+          <h2>Please check your details</h2>
+          <ul></ul>
+        </div>
+        <fieldset class="contact-fields">
+          <legend>Your contact details</legend>
+          <div class="field-grid">
+            {form.fields.slice(0, 4).map((f) => (
+              <div class="field">
+                <label for={f.key}>
+                  {f.label} <span aria-hidden="true">*</span>
+                </label>
+                <input
+                  id={f.key}
+                  name={f.key}
+                  type={
+                    f.control as 'text' | 'email' | 'tel' | 'number' | 'date'
+                  }
+                  required
+                  autocomplete={autocomplete[f.key]}
+                  maxlength={f.control === 'email' ? 254 : 200}
+                  aria-describedby={`${f.key}-error`}
+                />
+                <p id={`${f.key}-error`} class="field-error" hidden></p>
+              </div>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset class="request-fields">
+          <legend>
+            {form.requestType === 'gold'
+              ? 'Your Gold membership'
+              : 'Your request details'}
+          </legend>
+          <div class="field-grid">
+            {form.fields.slice(4).map((f) => (
+              <div
+                class:list={[
+                  'field',
+                  {
+                    'field--wide':
+                      f.control === 'textarea' ||
+                      f.control === 'checkbox-group',
+                  },
+                ]}
+              >
+                {f.control === 'checkbox-group' ? (
+                  <fieldset
+                    class="service-options"
+                    aria-describedby={`${f.key}-error`}
+                  >
+                    <legend>
+                      {f.label} <span aria-hidden="true">*</span>
+                    </legend>
+                    <div class="checkbox-grid">
+                      {services.map((s, index) => (
+                        <label class="checkbox-option">
+                          <input
+                            type="checkbox"
+                            id={index === 0 ? f.key : undefined}
+                            name={f.key}
+                            value={s}
+                            aria-describedby={`${f.key}-error`}
+                          />
+                          <span>{s}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                ) : (
+                  <>
+                    <label for={f.key}>
+                      {f.label}{' '}
+                      {f.required ? (
+                        <span aria-hidden="true">*</span>
+                      ) : (
+                        <span class="optional">(optional)</span>
+                      )}
+                    </label>
+                    {f.control === 'textarea' ? (
+                      <textarea
+                        id={f.key}
+                        name={f.key}
+                        required={f.required}
+                        rows="4"
+                        maxlength="4000"
+                        aria-describedby={`${f.key}-error`}
+                      />
+                    ) : f.control === 'select' ? (
+                      <select
+                        id={f.key}
+                        name={f.key}
+                        required={f.required}
+                        aria-describedby={`${f.key}-error`}
+                      >
+                        <option value="">Select your category</option>
+                        <option>Silver</option>
+                        <option>Gold</option>
+                        <option>Other / not sure</option>
+                      </select>
+                    ) : (
+                      <input
+                        id={f.key}
+                        name={f.key}
+                        type={
+                          f.control as
+                            'text' | 'email' | 'tel' | 'number' | 'date'
+                        }
+                        required={f.required}
+                        min={f.control === 'number' ? '0.000001' : undefined}
+                        step={f.control === 'number' ? 'any' : undefined}
+                        maxlength={f.control === 'text' ? 500 : undefined}
+                        aria-describedby={`${f.key}-error`}
+                      />
+                    )}
+                  </>
+                )}
+                <p id={`${f.key}-error`} class="field-error" hidden></p>
+              </div>
+            ))}
+          </div>
+          <div class="field field--other" hidden>
+            <label for="otherService">
+              Describe the other service <span aria-hidden="true">*</span>
+            </label>
+            <textarea
+              id="otherService"
+              name="otherService"
+              maxlength="4000"
+              rows="3"
+              aria-describedby="otherService-error"
+            ></textarea>
+            <p id="otherService-error" class="field-error" hidden></p>
+          </div>
+        </fieldset>
+        <div class="honeypot" aria-hidden="true">
+          <label for="website">Leave this field empty</label>
+          <input
+            id="website"
+            name="website"
+            type="text"
+            tabindex="-1"
+            autocomplete="off"
+          />
+        </div>
+        <p class="form-note">
+          Your request will be reviewed by the KNCCI Dubai Chapter team.
+        </p>
+        <div id="delivery-error" class="error-summary" role="alert" hidden>
+          <h2>We couldn’t submit your request</h2>
+          <p>Your answers are still here. Please try again.</p>
+        </div>
+        <p
+          id="submit-status"
+          class="submit-status"
+          role="status"
+          aria-live="polite"
+        ></p>
+        <button class="button button--primary submit-button" type="submit">
+          <span>Submit request</span>
+          <Icon name="arrow-right" />
+        </button>
+        <noscript>
+          <p>
+            This form needs JavaScript to submit. Please enable it or contact
+            the chapter at{' '}
+            <a href="mailto:salat.ali@kenyachamber.or.ke">
+              salat.ali@kenyachamber.or.ke
+            </a>
+            .
+          </p>
+        </noscript>
+      </form>
+      <section
+        class="success-panel"
+        id="request-success"
+        tabindex="-1"
+        hidden
+        aria-labelledby="success-heading"
+      >
+        <Icon name="check-circle" />
+        <p class="eyebrow">
+          {form.requestType === 'gold'
+            ? 'VERIFICATION REQUEST RECEIVED'
+            : 'REQUEST RECEIVED'}
+        </p>
+        <h2 id="success-heading">Thank you for reaching out.</h2>
+        <p>{form.success}</p>
+        <p class="reference-line">
+          Your reference: <strong id="request-reference"></strong>
+        </p>
+        <a class="button button--primary" href="/">
+          Back to KNCCI Dubai Chapter <Icon name="arrow-right" />
+        </a>
+      </section>
+    </div>
+  </main>
+  <script>
+    import '../scripts/forms.ts';
+  </script>
+</Layout>

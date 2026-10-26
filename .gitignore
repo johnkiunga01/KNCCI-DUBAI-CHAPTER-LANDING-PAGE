@@ -1,0 +1,10 @@
+node_modules/
+.astro/
+dist/
+cpanel/
+.DS_Store
+.env
+.env.*
+!.env.example
+server/config.php
+server/storage/

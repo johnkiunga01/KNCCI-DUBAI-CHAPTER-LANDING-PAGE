@@ -1,0 +1,322 @@
+[
+  {
+    "requestType": "register",
+    "title": "Register Free",
+    "route": "/register",
+    "fields": [
+      {
+        "key": "contactName",
+        "label": "Contact name",
+        "control": "text",
+        "required": true
+      },
+      {
+        "key": "company",
+        "label": "Company",
+        "control": "text",
+        "required": true
+      },
+      {
+        "key": "email",
+        "label": "Email",
+        "control": "email",
+        "required": true
+      },
+      {
+        "key": "telephone",
+        "label": "Telephone",
+        "control": "tel",
+        "required": true
+      },
+      {
+        "key": "membershipCategory",
+        "label": "KNCCI membership category",
+        "control": "select",
+        "required": true
+      },
+      {
+        "key": "membershipNumber",
+        "label": "Membership number",
+        "control": "text",
+        "required": false
+      },
+      {
+        "key": "products",
+        "label": "Products",
+        "control": "textarea",
+        "required": true
+      },
+      {
+        "key": "targetMarkets",
+        "label": "Target markets",
+        "control": "text",
+        "required": true
+      }
+    ],
+    "success": "Request received. The KNCCI Dubai Chapter team will review your details.",
+    "notificationInboxEnv": "KNCCI_REQUEST_INBOX",
+    "replyToField": "email"
+  },
+  {
+    "requestType": "gold",
+    "title": "Activate Gold Benefits",
+    "route": "/activate-gold",
+    "fields": [
+      {
+        "key": "contactName",
+        "label": "Contact name",
+        "control": "text",
+        "required": true
+      },
+      {
+        "key": "company",
+        "label": "Company",
+        "control": "text",
+        "required": true
+      },
+      {
+        "key": "email",
+        "label": "Email",
+        "control": "email",
+        "required": true
+      },
+      {
+        "key": "telephone",
+        "label": "Telephone",
+        "control": "tel",
+        "required": true
+      },
+      {
+        "key": "goldMembershipNumber",
+        "label": "Gold membership number",
+        "control": "text",
+        "required": true
+      },
+      {
+        "key": "registeredMemberName",
+        "label": "Registered member / company name",
+        "control": "text",
+        "required": true
+      }
+    ],
+    "success": "Verification request received. Your Prime benefits are pending membership verification.",
+    "notificationInboxEnv": "KNCCI_REQUEST_INBOX",
+    "replyToField": "email"
+  },
+  {
+    "requestType": "prime",
+    "title": "Apply for Prime",
+    "route": "/apply-prime",
+    "fields": [
+      {
+        "key": "contactName",
+        "label": "Contact name",
+        "control": "text",
+        "required": true
+      },
+      {
+        "key": "company",
+        "label": "Company",
+        "control": "text",
+        "required": true
+      },
+      {
+        "key": "email",
+        "label": "Email",
+        "control": "email",
+        "required": true
+      },
+      {
+        "key": "telephone",
+        "label": "Telephone",
+        "control": "tel",
+        "required": true
+      },
+      {
+        "key": "membershipCategory",
+        "label": "KNCCI membership category",
+        "control": "select",
+        "required": true
+      },
+      {
+        "key": "products",
+        "label": "Products",
+        "control": "textarea",
+        "required": true
+      },
+      {
+        "key": "shipmentFrequency",
+        "label": "Shipment frequency",
+        "control": "text",
+        "required": true
+      },
+      {
+        "key": "supportRequired",
+        "label": "Support required",
+        "control": "textarea",
+        "required": true
+      }
+    ],
+    "success": "Request received. The KNCCI Dubai Chapter team will review your details.",
+    "notificationInboxEnv": "KNCCI_REQUEST_INBOX",
+    "replyToField": "email"
+  },
+  {
+    "requestType": "consultation",
+    "title": "Request an Export Consultation",
+    "route": "/export-consultation",
+    "fields": [
+      {
+        "key": "contactName",
+        "label": "Contact name",
+        "control": "text",
+        "required": true
+      },
+      {
+        "key": "company",
+        "label": "Company",
+        "control": "text",
+        "required": true
+      },
+      {
+        "key": "email",
+        "label": "Email",
+        "control": "email",
+        "required": true
+      },
+      {
+        "key": "telephone",
+        "label": "Telephone",
+        "control": "tel",
+        "required": true
+      },
+      {
+        "key": "product",
+        "label": "Product",
+        "control": "text",
+        "required": true
+      },
+      {
+        "key": "buyerDetails",
+        "label": "Buyer details if known",
+        "control": "textarea",
+        "required": false
+      },
+      {
+        "key": "quantity",
+        "label": "Shipment quantity",
+        "control": "number",
+        "required": true
+      },
+      {
+        "key": "unit",
+        "label": "Unit",
+        "control": "text",
+        "required": true
+      },
+      {
+        "key": "destination",
+        "label": "Destination",
+        "control": "text",
+        "required": true
+      },
+      {
+        "key": "paymentTerms",
+        "label": "Payment terms",
+        "control": "text",
+        "required": true
+      },
+      {
+        "key": "questions",
+        "label": "Questions",
+        "control": "textarea",
+        "required": false
+      }
+    ],
+    "success": "Request received. The KNCCI Dubai Chapter team will review your details.",
+    "notificationInboxEnv": "KNCCI_REQUEST_INBOX",
+    "replyToField": "email"
+  },
+  {
+    "requestType": "quote",
+    "title": "Get a Service Quote",
+    "route": "/service-quote",
+    "fields": [
+      {
+        "key": "contactName",
+        "label": "Contact name",
+        "control": "text",
+        "required": true
+      },
+      {
+        "key": "company",
+        "label": "Company",
+        "control": "text",
+        "required": true
+      },
+      {
+        "key": "email",
+        "label": "Email",
+        "control": "email",
+        "required": true
+      },
+      {
+        "key": "telephone",
+        "label": "Telephone",
+        "control": "tel",
+        "required": true
+      },
+      {
+        "key": "requiredServices",
+        "label": "Required services",
+        "control": "checkbox-group",
+        "required": true
+      },
+      {
+        "key": "product",
+        "label": "Product",
+        "control": "text",
+        "required": true
+      },
+      {
+        "key": "quantity",
+        "label": "Quantity",
+        "control": "number",
+        "required": true
+      },
+      {
+        "key": "unit",
+        "label": "Unit",
+        "control": "text",
+        "required": true
+      },
+      {
+        "key": "origin",
+        "label": "Origin",
+        "control": "text",
+        "required": true
+      },
+      {
+        "key": "destination",
+        "label": "Destination",
+        "control": "text",
+        "required": true
+      },
+      {
+        "key": "shipmentDate",
+        "label": "Intended shipment date",
+        "control": "date",
+        "required": true
+      },
+      {
+        "key": "storageRequirements",
+        "label": "Storage requirements",
+        "control": "textarea",
+        "required": true
+      }
+    ],
+    "success": "Request received. The KNCCI Dubai Chapter team will review your details.",
+    "notificationInboxEnv": "KNCCI_REQUEST_INBOX",
+    "replyToField": "email"
+  }
+]
