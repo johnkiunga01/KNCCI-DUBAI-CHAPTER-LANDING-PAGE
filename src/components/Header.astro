@@ -4,9 +4,8 @@ const { simple = false } = Astro.props;
 ---
 
 <header class="site-header container">
-  <a class="brand" href="/" aria-label="KNCCI Dubai Pavilion home">
-    <img src="/assets/kncci-logo.png" width="110" height="54" alt="KNCCI" />
-    <span>Dubai Pavilion</span>
+  <a class="brand brand--wordmark" href="/" aria-label="Kenya Pavilion home">
+    <span>KENYA PAVILION</span>
   </a>
   {simple ? (
     <a class="back-link" href="/" aria-label="Back to pavilion">
@@ -22,7 +21,7 @@ const { simple = false } = Astro.props;
         <a
           class="profile-link"
           href="/assets/kncci-dubai-chapter-profile.pdf"
-          download="KNCCI-Dubai-Pavilion-Profile.pdf"
+          download="Kenya-Pavilion-Profile.pdf"
         >
           Download Pavilion Profile <Icon name="download-simple" />
         </a>
@@ -42,14 +41,8 @@ const { simple = false } = Astro.props;
         aria-label="Pavilion navigation"
       >
         <div class="menu-heading">
-          <a class="brand" href="/" aria-label="KNCCI Dubai Pavilion home">
-            <img
-              src="/assets/kncci-logo.png"
-              width="96"
-              height="47"
-              alt="KNCCI"
-            />
-            <span>Dubai Pavilion</span>
+          <a class="brand brand--wordmark" href="/" aria-label="Kenya Pavilion home">
+            <span>KENYA PAVILION</span>
           </a>
           <button
             type="button"
@@ -72,7 +65,7 @@ const { simple = false } = Astro.props;
           <a
             class="button button--primary"
             href="/assets/kncci-dubai-chapter-profile.pdf"
-            download="KNCCI-Dubai-Pavilion-Profile.pdf"
+            download="Kenya-Pavilion-Profile.pdf"
           >
             Download Pavilion Profile <Icon name="download-simple" />
           </a>

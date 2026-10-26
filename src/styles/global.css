@@ -2032,3 +2032,29 @@ img {
     display: none;
   }
 }
+
+/* Text identity in the header; supporting KNCCI identity below the hero title. */
+.site-header .brand--wordmark span {
+  font-size: clamp(18px, 1.8vw, 24px);
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+}
+.hero-kncci-logo {
+  display: block;
+  width: clamp(120px, 12vw, 154px);
+  height: auto;
+  margin-top: clamp(20px, 2.5vw, 28px);
+  border-radius: 4px;
+}
+.hero-kncci-logo + .hero-tagline {
+  margin-top: 24px;
+}
+@media (max-width: 767px) {
+  .hero {
+    height: auto;
+    min-height: 860px;
+  }
+  .hero-content {
+    padding-bottom: 48px;
+  }
+}
