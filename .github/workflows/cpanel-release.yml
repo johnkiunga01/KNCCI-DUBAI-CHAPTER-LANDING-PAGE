@@ -1,0 +1,134 @@
+name: Validate and deploy Kenya Pavilion to cPanel
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      confirm_production:
+        description: 'I have prepared cPanel, reviewed the release, and approve production deployment'
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kncci-cpanel-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Check Astro and TypeScript
+        run: npm run check
+      - name: Run contract tests
+        run: npm test
+      - name: PHP syntax checks
+        run: find server public/api -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Build static site
+        run: npm run build
+      - name: Create cPanel package
+        run: npm run package:cpanel
+      - name: Confirm package includes PHP endpoint and rewrite rules
+        run: |
+          test -f cpanel/public_html/index.html
+          test -f cpanel/public_html/.htaccess
+          test -f cpanel/public_html/api/submit.php
+          test -f cpanel/kncci-server/bootstrap.php
+          test -f cpanel/kncci-server/schema.sql
+          test -f cpanel/kncci-server/worker.php
+          test ! -e cpanel/kncci-server/config.php
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cpanel-release
+          path: cpanel/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    name: Production deployment (manual approval only)
+    needs: validate
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.confirm_production == true }}
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      CPANEL_SSH_HOST: ${{ secrets.CPANEL_SSH_HOST }}
+      CPANEL_SSH_PORT: ${{ secrets.CPANEL_SSH_PORT }}
+      CPANEL_SSH_USER: ${{ secrets.CPANEL_SSH_USER }}
+      CPANEL_SSH_PRIVATE_KEY: ${{ secrets.CPANEL_SSH_PRIVATE_KEY }}
+      CPANEL_SSH_KNOWN_HOSTS: ${{ secrets.CPANEL_SSH_KNOWN_HOSTS }}
+      CPANEL_PUBLIC_ROOT: ${{ secrets.CPANEL_PUBLIC_ROOT }}
+      CPANEL_PRIVATE_ROOT: ${{ secrets.CPANEL_PRIVATE_ROOT }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: cpanel-release
+          path: cpanel
+      - name: Validate configuration and paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          for key in CPANEL_SSH_HOST CPANEL_SSH_PORT CPANEL_SSH_USER CPANEL_SSH_PRIVATE_KEY CPANEL_SSH_KNOWN_HOSTS CPANEL_PUBLIC_ROOT CPANEL_PRIVATE_ROOT; do
+            if [[ -z "${!key:-}" ]]; then
+              echo "::error::Required GitHub secret is missing: $key"
+              exit 1
+            fi
+          done
+          [[ "$CPANEL_SSH_PORT" =~ ^[0-9]+$ ]] || { echo "::error::Invalid SSH port"; exit 1; }
+          for dir in "$CPANEL_PUBLIC_ROOT" "$CPANEL_PRIVATE_ROOT"; do
+            [[ "$dir" =~ ^/home/[A-Za-z0-9._/-]+$ && "$dir" != *..* ]] || {
+              echo "::error::A deployment path is invalid or outside /home"
+              exit 1
+            }
+          done
+          if [[ "$CPANEL_PRIVATE_ROOT" == "$CPANEL_PUBLIC_ROOT" || "$CPANEL_PRIVATE_ROOT" == "$CPANEL_PUBLIC_ROOT/"* ]]; then
+            echo "::error::Private server directory cannot be inside public document root"
+            exit 1
+          fi
+          if [[ "$CPANEL_PRIVATE_ROOT" == */public_html/* ]]; then
+            echo "::error::Private server directory cannot be below any public_html directory"
+            exit 1
+          fi
+      - name: Prepare pinned SSH host verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$HOME/.ssh"
+          printf '%s\n' "$CPANEL_SSH_PRIVATE_KEY" > "$HOME/.ssh/id_ed25519"
+          printf '%s\n' "$CPANEL_SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/id_ed25519" "$HOME/.ssh/known_hosts"
+      - name: Preflight existing host configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          SSH=(ssh -i "$HOME/.ssh/id_ed25519" -p "$CPANEL_SSH_PORT" -o BatchMode=yes -o StrictHostKeyChecking=yes)
+          "${SSH[@]}" "$CPANEL_SSH_USER@$CPANEL_SSH_HOST" "test -d '$CPANEL_PUBLIC_ROOT' && test -w '$CPANEL_PUBLIC_ROOT' && test -f '$CPANEL_PRIVATE_ROOT/config.php'"
+      - name: Upload release (preserve runtime config, storage and other site files)
+        shell: bash
+        run: |
+          set -euo pipefail
+          SSH_COMMAND="ssh -i $HOME/.ssh/id_ed25519 -p $CPANEL_SSH_PORT -o BatchMode=yes -o StrictHostKeyChecking=yes"
+          rsync -az --no-owner --no-group -e "$SSH_COMMAND" cpanel/kncci-server/ "$CPANEL_SSH_USER@$CPANEL_SSH_HOST:$CPANEL_PRIVATE_ROOT/"
+          rsync -az --no-owner --no-group -e "$SSH_COMMAND" cpanel/public_html/ "$CPANEL_SSH_USER@$CPANEL_SSH_HOST:$CPANEL_PUBLIC_ROOT/"
+      - name: Public site smoke tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --max-time 30 https://kenyadubaipavilion.com/ | grep -q 'KENYA PAVILION'
+          curl --fail --silent --show-error --location --max-time 30 https://kenyadubaipavilion.com/register/ | grep -q 'request-form'
+          curl --fail --silent --show-error --location --max-time 30 -o /dev/null https://kenyadubaipavilion.com/assets/kncci-dubai-chapter-profile.pdf
+          status=$(curl --silent --show-error --output /tmp/kncci-api-check --write-out '%{http_code}' --max-time 30 https://kenyadubaipavilion.com/api/submit.php)
+          [[ "$status" == "405" ]] && grep -q 'Use POST' /tmp/kncci-api-check
