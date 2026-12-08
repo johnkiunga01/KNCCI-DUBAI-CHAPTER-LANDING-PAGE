@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 const { simple = false } = Astro.props;
+const activePage = (path: string) => Astro.url.pathname === path ? 'page' : undefined;
 ---
 <header class="site-header container">
   <a class="brand brand--wordmark" href="/" aria-label="Kenya Pavilion Dubai home">
@@ -15,15 +16,15 @@ const { simple = false } = Astro.props;
   ) : (
     <>
       <nav class="desktop-nav" aria-label="Main navigation">
-        <a href="/about/">About</a>
-        <a href="/export-opportunities/">Export Markets</a>
-        <a href="/services/">Services</a>
-        <a href="/membership/">Membership</a>
-        <a href="/how-it-works/">How It Works</a>
-        <a href="/buyers/">Buyers</a>
-        <a href="/trade-protection/">Trade Protection</a>
-        <a href="/resources/">Resources</a>
-        <a href="/contact/">Contact</a>
+        <a href="/about/" aria-current={activePage('/about/')}>About</a>
+        <a href="/export-opportunities/" aria-current={activePage('/export-opportunities/')}>Export Markets</a>
+        <a href="/services/" aria-current={activePage('/services/')}>Services</a>
+        <a href="/membership/" aria-current={activePage('/membership/')}>Membership</a>
+        <a href="/how-it-works/" aria-current={activePage('/how-it-works/')}>How It Works</a>
+        <a href="/buyers/" aria-current={activePage('/buyers/')}>Buyers</a>
+        <a href="/trade-protection/" aria-current={activePage('/trade-protection/')}>Trade Protection</a>
+        <a href="/resources/" aria-current={activePage('/resources/')}>Resources</a>
+        <a href="/contact/" aria-current={activePage('/contact/')}>Contact</a>
         <a class="nav-register" href="/register/">Register Free <Icon name="arrow-up-right" /></a>
       </nav>
       <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="mobile-menu" aria-expanded="false">
@@ -37,16 +38,16 @@ const { simple = false } = Astro.props;
           <button type="button" class="menu-close" aria-label="Close navigation"><Icon name="x" /></button>
         </div>
         <nav aria-label="Mobile navigation">
-          <a href="/about/">About the Pavilion <Icon name="arrow-up-right" /></a>
-          <a href="/export-opportunities/">Export Opportunities <Icon name="arrow-up-right" /></a>
-          <a href="/services/">Trade Services <Icon name="arrow-up-right" /></a>
-          <a href="/trade-protection/">Trade Protection <Icon name="arrow-up-right" /></a>
-          <a href="/membership/">Membership <Icon name="arrow-up-right" /></a>
-          <a href="/how-it-works/">How It Works <Icon name="arrow-up-right" /></a>
-          <a href="/buyers/">International Buyers <Icon name="arrow-up-right" /></a>
-          <a href="/resources/">News & Resources <Icon name="arrow-up-right" /></a>
-          <a href="/faq/">FAQs <Icon name="arrow-up-right" /></a>
-          <a href="/contact/">Contact <Icon name="arrow-up-right" /></a>
+          <a href="/about/" aria-current={activePage('/about/')}>About the Pavilion <Icon name="arrow-up-right" /></a>
+          <a href="/export-opportunities/" aria-current={activePage('/export-opportunities/')}>Export Opportunities <Icon name="arrow-up-right" /></a>
+          <a href="/services/" aria-current={activePage('/services/')}>Trade Services <Icon name="arrow-up-right" /></a>
+          <a href="/trade-protection/" aria-current={activePage('/trade-protection/')}>Trade Protection <Icon name="arrow-up-right" /></a>
+          <a href="/membership/" aria-current={activePage('/membership/')}>Membership <Icon name="arrow-up-right" /></a>
+          <a href="/how-it-works/" aria-current={activePage('/how-it-works/')}>How It Works <Icon name="arrow-up-right" /></a>
+          <a href="/buyers/" aria-current={activePage('/buyers/')}>International Buyers <Icon name="arrow-up-right" /></a>
+          <a href="/resources/" aria-current={activePage('/resources/')}>News & Resources <Icon name="arrow-up-right" /></a>
+          <a href="/faq/" aria-current={activePage('/faq/')}>FAQs <Icon name="arrow-up-right" /></a>
+          <a href="/contact/" aria-current={activePage('/contact/')}>Contact <Icon name="arrow-up-right" /></a>
           <a class="button button--primary" href="/register/">Register Free <Icon name="arrow-up-right" /></a>
           <a class="profile-download" href="/assets/kncci-dubai-chapter-profile.pdf" download="Kenya-Pavilion-Profile.pdf">Download Pavilion Profile <Icon name="download-simple" /></a>
         </nav>

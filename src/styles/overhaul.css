@@ -41,6 +41,7 @@ body { font-size: 18px; }
   font-size: 14px;
 }
 .desktop-nav > a { white-space: nowrap; }
+.site-header nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .35em; }
 .desktop-nav > .nav-register {
   min-height: 46px;
   display: inline-flex;
