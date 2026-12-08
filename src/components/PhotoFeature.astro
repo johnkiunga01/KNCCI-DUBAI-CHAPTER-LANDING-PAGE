@@ -1,7 +1,7 @@
 ---
-const { eyebrow, title, body, image, alt, href, label, reverse = false, imagePosition = 'center' } = Astro.props;
+const { id, eyebrow, title, body, image, alt, href, label, reverse = false, imagePosition = 'center' } = Astro.props;
 ---
-<section class:list={['photo-feature', reverse && 'photo-feature--reverse']}>
+<section id={id} class:list={['photo-feature', reverse && 'photo-feature--reverse']}>
   <figure class="photo-feature__image">
     <img src={image} alt={alt} loading="lazy" style={'object-position:' + imagePosition} />
   </figure>
