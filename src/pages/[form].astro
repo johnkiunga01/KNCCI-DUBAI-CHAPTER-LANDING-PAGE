@@ -28,7 +28,9 @@ const autocomplete: Record<string, string> = {
           KENYA PAVILION ·{' '}
           {form.requestType === 'gold'
             ? 'MEMBERSHIP VERIFICATION'
-            : 'EXPORTER SUPPORT'}
+            : form.requestType === 'buyer'
+              ? 'INTERNATIONAL BUYER REGISTRATION'
+              : 'EXPORTER SUPPORT'}
         </p>
         <h1>{form.title}</h1>
         <p>{formDescriptions[form.requestType]}</p>
@@ -74,7 +76,9 @@ const autocomplete: Record<string, string> = {
           <legend>
             {form.requestType === 'gold'
               ? 'Your Gold membership'
-              : 'Your request details'}
+              : form.requestType === 'buyer'
+                ? 'Your sourcing requirements'
+                : 'Your request details'}
           </legend>
           <div class="field-grid">
             {form.fields.slice(4).map((f) => (
