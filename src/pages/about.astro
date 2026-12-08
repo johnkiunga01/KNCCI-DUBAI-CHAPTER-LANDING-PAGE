@@ -1,0 +1,39 @@
+---
+import SitePage from '../components/SitePage.astro';
+import PageHero from '../components/PageHero.astro';
+import PhotoFeature from '../components/PhotoFeature.astro';
+import PhotoTile from '../components/PhotoTile.astro';
+import { media } from '../data/media';
+---
+<SitePage
+  title="About Kenya Pavilion Dubai | Mission, Vision & Trade Facilitation"
+  description="Learn about Kenya Pavilion Dubai, its mission, vision and role connecting Kenyan exporters, manufacturers, farmers, buyers and commercial partners with UAE, GCC and global markets."
+  image={media.meeting}
+>
+  <PageHero eyebrow="ABOUT KENYA PAVILION DUBAI" title="A Gateway to International Trade and Business Opportunities" intro="Kenya Pavilion Dubai is a business and trade facilitation platform established to connect Kenyan businesses with international markets, particularly the United Arab Emirates (UAE), the Gulf Cooperation Council (GCC) and other global trading destinations." image={media.meeting} alt="International business professionals meeting to discuss commercial opportunities" primaryHref="/how-it-works/" primaryLabel="How the Pavilion Works" secondaryHref="/register/" secondaryLabel="Register Free" />
+  <section class="editorial-section editorial-container">
+    <div class="section-heading">
+      <p class="eyebrow">OUR PURPOSE</p>
+      <h2>Connecting Kenyan businesses with international markets</h2>
+    </div>
+    <PhotoFeature eyebrow="THE PAVILION" title="A coordinated platform for trade and business support" body="Facilitated through the Kenya National Chamber of Commerce and Industry (KNCCI) Dubai Chapter, the Pavilion provides a coordinated platform where exporters, manufacturers, farmers, cooperatives, SMEs, investors, buyers and commercial partners can connect and access practical business support." image={media.produce} alt="Kenyan produce prepared for export" />
+  </section>
+  <section class="editorial-section editorial-container mission-vision">
+    <PhotoFeature eyebrow="OUR MISSION" title="Making international trade more accessible" body="Our mission is to make international trade more accessible, commercially secure and profitable for Kenyan businesses." image={media.port} alt="International cargo and shipping at a port" />
+    <PhotoFeature eyebrow="OUR VISION" title="A competitive supplier to international markets" body="Our vision: To make Kenya a competitive supplier of quality products and services to international markets." image={media.flowers} alt="Flowers growing in a commercial greenhouse" reverse={true} />
+  </section>
+  <section id="institutional-support" class="editorial-section editorial-container">
+    <div class="section-heading">
+      <p class="eyebrow">INSTITUTIONAL SUPPORT AND STRATEGIC PARTNERSHIPS</p>
+      <h2>Building a trusted trade-support network</h2>
+      <p>Our institutional and commercial relationships help connect businesses to relevant expertise and service providers.</p>
+    </div>
+    <div class="photo-mosaic photo-mosaic--partners">
+      <PhotoTile image={media.meeting} alt="Business professionals meeting" eyebrow="INSTITUTIONAL" title="Kenya National Chamber of Commerce and Industry (KNCCI)" body="The Pavilion's chamber connection and institutional context." />
+      <PhotoTile image={media.dubai} alt="Dubai commercial skyline" eyebrow="CHAPTER" title="KNCCI Dubai Chapter" body="A connection point for trade facilitation and business engagement." />
+      <PhotoTile image={media.port} alt="International freight and shipping operations" eyebrow="SERVICE NETWORK" title="Trade and logistics partners" body="Relevant logistics, warehousing and trade-service providers." />
+    </div>
+    <p class="editorial-note">Relevant Kenyan government trade institutions, banking and trade-finance partners, insurance and trade-protection partners, and logistics and warehousing partners may be included where relationships are formally approved. Use authorised logos and clearly explain the relationship with each institution. Do not imply that every partner guarantees every service.</p>
+  </section>
+  <PhotoFeature eyebrow="OUR COMMITMENT" title="Make international trade more accessible, commercially secure and profitable" body="Through our network of trade partners and service providers, members can access international buyers, export support, warehousing, logistics, market information and practical business connections." image={media.coordination} alt="Trade support professionals coordinating an export shipment" reverse={true} href="/services/" label="Explore our services" />
+</SitePage>
