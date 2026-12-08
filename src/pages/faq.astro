@@ -1,0 +1,30 @@
+---
+import SitePage from '../components/SitePage.astro';
+import PageHero from '../components/PageHero.astro';
+import { media } from '../data/media';
+---
+<SitePage
+  title="Frequently Asked Questions | Kenya Pavilion Dubai"
+  description="Find answers about Kenya Pavilion Dubai membership, free registration, Prime upgrades, KNCCI Gold verification, buyer introductions, export services and trade protection."
+  image={media.meeting}
+>
+  <PageHero eyebrow="HELP & INFORMATION" title="Frequently Asked Questions" intro="Find answers about membership, registration, export support, international buyers and the services available through Kenya Pavilion Dubai." image={media.meeting} alt="Business professionals meeting and reviewing information" primaryHref="/register/" primaryLabel="Register Free" secondaryHref="/contact/" secondaryLabel="Contact Us" />
+  <section class="editorial-section editorial-container faq-section">
+    <div class="section-heading">
+      <p class="eyebrow">MEMBERSHIP & TRADE QUESTIONS</p>
+      <h2>What you need to know before joining</h2>
+    </div>
+    <div class="faq-list">
+      <details open><summary>What is Kenya Pavilion Dubai?</summary><p>Kenya Pavilion Dubai is a business and trade facilitation platform established to connect Kenyan businesses with international markets, particularly the United Arab Emirates (UAE), the Gulf Cooperation Council (GCC) and other global trading destinations.</p></details>
+      <details><summary>Is Basic registration free?</summary><p>Yes. Basic registration is free, but storage, clearance, transport and other services are charged separately.</p></details>
+      <details><summary>How do I access Prime benefits?</summary><p>Verified KNCCI Gold members may activate eligible Prime benefits. Other businesses can apply for a paid upgrade subject to Pavilion terms. Request the applicable fee before committing.</p></details>
+      <details><summary>Does registration create an online account?</summary><p>The current registration form submits your details for review. The Pavilion team will advise on next steps; submitting a form does not automatically activate a membership or create login credentials.</p></details>
+      <details><summary>Does membership guarantee buyers or payment?</summary><p>No. Buyer introductions do not guarantee orders, and payment protection requires a separate approved arrangement.</p></details>
+      <details><summary>Can international buyers contact the Pavilion?</summary><p>Yes. International buyers can submit a buyer registration request to enquire about product sourcing or introductions to Kenyan businesses.</p></details>
+      <details><summary>What products can Kenyan businesses promote?</summary><p>Products include fresh fruits and vegetables, coffee and tea, meat and livestock products, flowers and horticulture, manufactured products and agricultural commodities. Product eligibility and market requirements vary by destination.</p></details>
+      <details><summary>What services can members request?</summary><p>Members can request buyer introductions, buyer verification, warehousing, cold storage, freight forwarding, customs clearance, cargo consolidation, export documentation guidance and last-mile delivery, subject to availability and terms.</p></details>
+      <details><summary>Are service discounts applied to all costs?</summary><p>No. Discounts apply to specified eligible services. Duties, taxes, government charges, airline or shipping-line charges and other third-party costs are excluded unless expressly included in your quotation.</p></details>
+      <details><summary>Does payment protection automatically insure my shipment?</summary><p>No. Payment protection requires a separate approved arrangement; membership alone does not insure a shipment or guarantee buyer payment.</p></details>
+    </div>
+  </section>
+</SitePage>
