@@ -13,7 +13,7 @@ const {
   priority = false,
 } = Astro.props;
 ---
-<section class:list={['page-hero', \`page-hero--\${tone}\`]}>
+<section class:list={['page-hero', 'page-hero--' + tone]}>
   <div class="page-hero__copy">
     <p class="eyebrow">{eyebrow}</p>
     <h1>{title}</h1>
