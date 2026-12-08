@@ -520,3 +520,23 @@ body { font-size: 18px; }
 @media (prefers-reduced-motion: reduce) {
   .photo-tile img, .text-link span { transition: none; }
 }
+
+.form-page-photo {
+  position: relative;
+  width: min(100%, 980px);
+  min-height: 260px;
+  margin: 0 auto 44px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  isolation: isolate;
+  color: white;
+}
+.form-page-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.form-page-photo:after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(5 47 33 / 90%), rgb(5 47 33 / 18%)); }
+.form-page-photo > div { padding: clamp(24px, 4vw, 42px); }
+.form-page-photo .eyebrow { color: #d7e8dd; }
+.form-page-photo h2 { max-width: 600px; margin-top: 12px; font: clamp(2rem, 4vw, 3.2rem)/1.05 var(--display); }
+@media (max-width: 767px) {
+  .form-page-photo { min-height: 220px; margin-bottom: 28px; }
+}
