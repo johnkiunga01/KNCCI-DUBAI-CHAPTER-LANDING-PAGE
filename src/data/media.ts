@@ -1,5 +1,5 @@
 export const media = {
-  hero: "https://images.pexels.com/photos/29343563/pexels-photo-29343563.jpeg?cs=srgb&dl=pexels-yousaf-abbasi-3719018-29343563.jpg&fm=jpg",
+  hero: "/assets/hero-1536.webp",
   dubai: "https://images.pexels.com/photos/29343563/pexels-photo-29343563.jpeg?cs=srgb&dl=pexels-yousaf-abbasi-3719018-29343563.jpg&fm=jpg",
   produce: "/assets/packing-800.webp",
   packing: "/assets/packing-480.webp",
