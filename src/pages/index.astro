@@ -4,6 +4,39 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Button from '../components/Button.astro';
 import copy from '../data/content.json';
+const audiences = [
+  ['Exporters & manufacturers', 'Reach new markets for Kenyan products and plan your export operations.'],
+  ['Farmers & cooperatives', 'Explore market opportunities, cold-chain support and shipment consolidation.'],
+  ['SMEs & entrepreneurs', 'Understand export requirements and access practical guidance as you grow.'],
+  ['Importers & distributors', 'Enquire about Kenyan suppliers and product sourcing opportunities.'],
+];
+const services = [
+  ['Market access & buyer connections', 'Explore relevant buyer introductions, trade events, product promotion and market information.'],
+  ['Buyer verification', 'Request commercial checks before committing to a transaction.'],
+  ['Warehousing & cold chain', 'Access participating ambient, chilled and frozen storage facilities, subject to availability.'],
+  ['Export logistics', 'Coordinate freight consolidation, destination customs clearance, shipment updates and last-mile delivery.'],
+  ['Documentation & contracts', 'Receive export-document guidance and transaction review based on your membership.'],
+  ['Payment-risk support', 'Explore suitable payment-security arrangements; membership does not guarantee payment or insurance.'],
+];
+const registrationSteps = [
+  ['Choose your membership', 'Register for Basic at no cost, or apply for Prime. KNCCI Gold members can request verification.'],
+  ['Submit your details', 'Complete the relevant registration or application form with accurate business and contact information.'],
+  ['Membership review', 'The Pavilion team reviews your submission and advises on eligibility, applicable fees and next steps.'],
+  ['Request support', 'Discuss your target market, products and shipment needs through a consultation or service quotation.'],
+];
+const sectors = [
+  ['Fresh produce & horticulture', 'Avocados, fruit, vegetables and flowers'],
+  ['Coffee, tea & commodities', 'Coffee, tea, nuts, seeds and other agricultural products'],
+  ['Manufactured goods', 'Processed foods, textiles, leather and other consumer products'],
+  ['Meat & livestock products', 'Eligible products subject to destination market approvals'],
+];
+const faqs = [
+  ['Is Basic registration free?', 'Yes. Basic registration is free, but storage, clearance, transport and other services are charged separately.'],
+  ['How do I access Prime benefits?', 'Verified KNCCI Gold members may activate eligible Prime benefits. Other businesses can apply for a paid upgrade subject to Pavilion terms. Request the applicable fee before committing.'],
+  ['Does registration create an online account?', 'The current registration form submits your details for review. The Pavilion team will advise on next steps; submitting a form does not automatically activate a membership or create login credentials.'],
+  ['Does membership guarantee buyers or payment?', 'No. Buyer introductions do not guarantee orders, and payment protection requires a separate approved arrangement.'],
+  ['Can international buyers contact the Pavilion?', 'Yes. Use the published contact details to enquire about product sourcing or introductions to Kenyan businesses.'],
+];
 const stages = [
   ['Buyer checks', 'Review the buyer and transaction details.'],
   ['Payment security', 'Arrange suitable protection options before shipping.'],
@@ -38,10 +71,10 @@ const termsLabels = [
         />
       </picture>
       <div class="hero-content">
-        <p class="eyebrow">KENYA PAVILION</p>
+        <p class="eyebrow">KENYA PAVILION DUBAI · CONNECT • TRADE • GROW</p>
         <h1 id="hero-title">
-          Your Gateway to
-          <br class="desktop-break" /> UAE and Gulf Markets
+          Connecting Kenyan Businesses to
+          <br class="desktop-break" /> Dubai and Gulf Markets
         </h1>
         <img
           class="hero-kncci-logo"
@@ -55,16 +88,17 @@ const termsLabels = [
         <div class="actions">
           <Button href="/register/" label="Register Free" />
           <Button
-            href="/export-consultation/"
-            label="Request an Export Consultation"
+            href="/#membership"
+            label="Explore Membership"
             variant="secondary"
           />
         </div>
       </div>
     </section>
     <section
+      id="about"
       class="intro container section-space"
-      aria-label="Exporter support"
+      aria-labelledby="about-title"
     >
       <div class="intro-image reveal">
         <img
@@ -78,11 +112,57 @@ const termsLabels = [
         />
       </div>
       <div class="intro-copy reveal">
-        <p class="eyebrow">CONNECTED SUPPORT</p>
+        <p class="eyebrow">ABOUT KENYA PAVILION DUBAI</p>
+        <h2 id="about-title" class="elevation-heading">Your gateway to international trade</h2>
         {copy.intro.map((p) => (
           <p>{p}</p>
         ))}
       </div>
+    </section>
+    <section id="services" class="container section-space elevation-section" aria-labelledby="services-title">
+      <p class="eyebrow">MARKET ACCESS • TRADE SUPPORT • LOGISTICS</p>
+      <h2 id="services-title" class="section-title">How we help your business grow</h2>
+      <div class="elevation-grid">
+        {services.map(([name, description], i) => (
+          <article class="elevation-card">
+            <span class="elevation-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{name}</h3><p>{description}</p>
+          </article>
+        ))}
+      </div>
+      <div class="actions elevation-actions">
+        <Button href="/export-consultation/" label="Request an Export Consultation" />
+        <Button href="/service-quote/" label="Get a Service Quote" variant="secondary" />
+      </div>
+    </section>
+    <section id="opportunities" class="container section-space elevation-section" aria-labelledby="opportunities-title">
+      <p class="eyebrow">FROM KENYA TO THE GULF</p>
+      <h2 id="opportunities-title" class="section-title">Who can benefit from the Pavilion?</h2>
+      <div class="elevation-grid elevation-grid--two">
+        {audiences.map(([name, description]) => (
+          <article class="elevation-card"><h3>{name}</h3><p>{description}</p></article>
+        ))}
+      </div>
+      <div class="elevation-market">
+        <p class="eyebrow">EXPORT OPPORTUNITIES</p>
+        <h3 class="elevation-heading">Discover opportunities for Kenyan products</h3>
+        <p>Dubai is a gateway to the UAE and wider GCC, including Saudi Arabia, Qatar, Oman, Bahrain and Kuwait. Explore opportunities in sectors such as:</p>
+        <div class="elevation-grid elevation-grid--two">
+          {sectors.map(([name, description]) => (
+            <article class="elevation-card"><h3>{name}</h3><p>{description}</p></article>
+          ))}
+        </div>
+        <p class="elevation-note">Product eligibility, market requirements, permits and commercial opportunities vary by destination.</p>
+      </div>
+    </section>
+    <section id="how-it-works" class="container section-space elevation-section" aria-labelledby="registration-title">
+      <p class="eyebrow">REGISTRATION GUIDE</p>
+      <h2 id="registration-title" class="section-title">From registration to export support</h2>
+      <ol class="elevation-steps">
+        {registrationSteps.map(([name, description], i) => (
+          <li><span class="elevation-number">{i + 1}</span><div><h3>{name}</h3><p>{description}</p></div></li>
+        ))}
+      </ol>
     </section>
     <section id="membership" class="container membership section-space">
       <p class="eyebrow reveal">EXPORTER MEMBERSHIP</p>
@@ -110,7 +190,7 @@ const termsLabels = [
           <div class="plan-top">
             <div class="plan-identity">
               <h3 aria-label={copy.prime[0]}>Prime</h3>
-              <span class="eyebrow">ENHANCED EXPORTER SUPPORT</span>
+              <span class="eyebrow">GOLD VERIFICATION / PAID UPGRADE</span>
             </div>
             <div class="discount">
               <strong>
@@ -124,6 +204,7 @@ const termsLabels = [
           <p class="plan-ideal">{copy.prime[2]}</p>
           <div class="gold-note">
             <p>{copy.prime[3]}</p>
+            <p>Paid upgrades are subject to Pavilion terms. Ask the team to confirm the fee and eligibility before payment.</p>
           </div>
           <div class="actions">
             <Button
@@ -248,6 +329,21 @@ const termsLabels = [
         </div>
       </div>
     </section>
+    <section id="buyers" class="container section-space elevation-buyer" aria-labelledby="buyer-title">
+      <div>
+        <p class="eyebrow">FOR INTERNATIONAL BUYERS</p>
+        <h2 id="buyer-title" class="elevation-heading">Looking to source products from Kenya?</h2>
+        <p>Importers, wholesalers, retailers and distributors can contact the Pavilion to discuss product requirements and potential Kenyan suppliers. Tell us what you need, the quantity and your destination market.</p>
+      </div>
+      <a class="button button--white" href="mailto:salat.ali@kenyachamber.or.ke?subject=Kenya%20Pavilion%20buyer%20enquiry">Send a Buyer Enquiry</a>
+    </section>
+    <section id="faq" class="container section-space elevation-section" aria-labelledby="faq-title">
+      <p class="eyebrow">MEMBERSHIP & TRADE QUESTIONS</p>
+      <h2 id="faq-title" class="section-title">Frequently asked questions</h2>
+      <div class="elevation-faq">
+        {faqs.map(([question, answer]) => (<details><summary>{question}</summary><p>{answer}</p></details>))}
+      </div>
+    </section>
     <section
       class="terms container section-space"
       aria-labelledby="terms-title"
@@ -265,6 +361,43 @@ const termsLabels = [
         ))}
       </div>
     </section>
+    <section class="container section-space elevation-buyer" aria-labelledby="final-title">
+      <div>
+        <p class="eyebrow">CONNECT • TRADE • GROW</p>
+        <h2 id="final-title" class="elevation-heading">Ready to take your business beyond borders?</h2>
+        <p>Register for free or explore enhanced Prime membership and start discussing your export needs.</p>
+      </div>
+      <div class="actions">
+        <Button href="/register/" label="Register Free" variant="white" />
+        <Button href="/apply-prime/" label="Apply for Prime" variant="outline" />
+      </div>
+    </section>
   </main>
   <Footer />
 </Layout>
+
+<style>
+  .elevation-heading {font: clamp(1.8rem, 3vw, 2.65rem)/1.16 var(--display); margin: .6rem 0 1rem; letter-spacing: -.02em;}
+  .elevation-grid {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px;}
+  .elevation-grid--two {grid-template-columns: repeat(2,minmax(0,1fr));}
+  .elevation-card {padding: 28px; border: 1px solid var(--border); border-radius: 16px; background: #fff; }
+  .elevation-card h3, .elevation-steps h3 {font-weight: 700; font-size: 1.15rem; line-height: 1.35; margin: .5rem 0;}
+  .elevation-card p, .elevation-steps p, .elevation-market > p, .elevation-faq p {font-size: 1rem; line-height: 1.6; color: var(--body);}
+  .elevation-number {display: inline-flex; align-items:center; justify-content:center; width: 42px; height: 42px; border-radius: 50%; background: var(--surface); color: var(--brand); font-size: .85rem; font-weight: 700; flex-shrink: 0;}
+  .elevation-actions {margin-top: 24px;}
+  .elevation-market {background: var(--surface); margin-top: 24px; border-radius: 20px; padding: clamp(20px,4vw,44px);}
+  .elevation-market .eyebrow {color: var(--brand);}
+  .elevation-market .elevation-grid {margin: 24px 0 12px;}
+  .elevation-note {font-size: .875rem !important;}
+  .elevation-steps {padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; list-style: none;}
+  .elevation-steps li {display: flex; align-items: flex-start; gap: 14px; padding: 24px; border-top: 1px solid var(--border);}
+  .elevation-steps h3 {margin-top: 0;}
+  .elevation-buyer {background: var(--support); border-radius: 20px; padding: clamp(24px,5vw,64px); color: #fff; display:flex; flex-direction:column; align-items:flex-start; gap: 24px;}
+  .elevation-buyer .eyebrow {color: #d8ece1;}
+  .elevation-buyer p:not(.eyebrow) {max-width: 750px; font-size: 1.05rem; line-height: 1.6;}
+  .elevation-faq details {border-bottom: 1px solid var(--border); padding: 20px 0;}
+  .elevation-faq summary {font-weight:700; cursor:pointer;}
+  .elevation-faq p {margin-top: 12px; max-width: 850px;}
+  @media(max-width: 900px) {.elevation-grid {grid-template-columns: repeat(2,minmax(0,1fr));}}
+  @media(max-width: 600px) {.elevation-grid,.elevation-grid--two,.elevation-steps {grid-template-columns: 1fr;} .elevation-card {padding: 22px;} .elevation-steps li {padding: 20px 0;} }
+</style>
