@@ -3,7 +3,7 @@ const { eyebrow, title, body, image, alt, href, label, reverse = false, imagePos
 ---
 <section class:list={['photo-feature', reverse && 'photo-feature--reverse']}>
   <figure class="photo-feature__image">
-    <img src={image} alt={alt} loading="lazy" style={\`object-position:\${imagePosition}\`} />
+    <img src={image} alt={alt} loading="lazy" style={'object-position:' + imagePosition} />
   </figure>
   <div class="photo-feature__copy">
     {eyebrow && <p class="eyebrow">{eyebrow}</p>}
