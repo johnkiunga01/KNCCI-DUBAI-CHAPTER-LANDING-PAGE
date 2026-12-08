@@ -2,43 +2,59 @@
 import SitePage from '../components/SitePage.astro';
 import PageHero from '../components/PageHero.astro';
 import PhotoFeature from '../components/PhotoFeature.astro';
-import { media } from '../data/media';
+import PhotoTile from '../components/PhotoTile.astro';
+import { photos } from '../data/media';
 ---
 <SitePage
   title="Kenya to Dubai Export Logistics, Cold Storage & Freight Forwarding | Kenya Pavilion Dubai"
   description="Explore Kenya to Dubai cargo services, cold storage for exports in Dubai, international freight forwarding Kenya, export customs clearance Kenya, buyer verification and Dubai warehousing and distribution through Kenya Pavilion Dubai."
-  image={media.warehouse}
+  image={photos.warehouse.src}
 >
-  <PageHero eyebrow="TRADE SERVICES · EXPORT SUPPORT" title="Everything Your Business Needs to Expand Beyond Kenya" intro="Through our network of trade partners and service providers, members can access practical business support for international trade." image={media.warehouse} alt="Warehouse workers managing packaged goods and inventory" primaryHref="/service-quote/" primaryLabel="Get a Service Quote" secondaryHref="/export-consultation/" secondaryLabel="Request an Export Consultation" />
-  <section class="editorial-section editorial-container">
-    <div class="section-heading">
-      <p class="eyebrow">HOW WE HELP YOUR BUSINESS GROW</p>
-      <h2>Access practical services for international trade</h2>
-    </div>
-    <div class="service-editorial-list">
-      <PhotoFeature id="buyer-connections" eyebrow="01 · MARKET ACCESS" title="Access international buyers" body="Connect with potential importers, distributors, supermarkets, wholesalers and commercial buyers in Dubai and the wider GCC." image={media.meeting} alt="International business professionals discussing a commercial partnership" href="/buyers/" label="Explore buyer connections" />
-      <PhotoFeature eyebrow="02 · DUE DILIGENCE" title="Verified buyer and business checks" body="Obtain buyer verification and business due diligence support before committing your products or money to international transactions." image={media.coordination} alt="Business professionals reviewing commercial documents" reverse={true} href="/trade-protection/" label="Explore trade protection" />
-      <PhotoFeature id="warehousing" eyebrow="03 · WAREHOUSING" title="Warehousing and cold-chain facilities" body="Access warehousing, cold storage and frozen storage solutions, cargo consolidation and distribution support in destination markets." image={media.coldStorage} alt="Temperature-controlled storage facility" href="/service-quote/" label="Request a storage quotation" />
-      <PhotoFeature id="logistics" eyebrow="04 · INTERNATIONAL LOGISTICS" title="International logistics and delivery" body="Access freight forwarding, customs clearance, cargo handling, shipment tracking and last-mile distribution." image={media.port} alt="Container terminal handling international freight" reverse={true} href="/service-quote/" label="Request a logistics quotation" />
-      <PhotoFeature eyebrow="05 · TRADE DOCUMENTATION" title="Export documentation and compliance guidance" body="Access export documentation guidance, contract review and practical support for your international transaction." image={media.textile} alt="Manufacturing and production operations" href="/export-consultation/" label="Request export guidance" />
-      <PhotoFeature eyebrow="06 · TRADE PROTECTION" title="Trade protection and payment support" body="Access guidance on transaction risks, contract supervision and suitable payment-security or insurance arrangements." image={media.meeting} alt="Business partners discussing a commercial agreement" reverse={true} href="/trade-protection/" label="Understand transaction support" />
-    </div>
-  </section>
-  <section class="editorial-section editorial-container">
-    <div class="section-heading">
-      <p class="eyebrow">ADDITIONAL TRADE SUPPORT</p>
-      <h2>Connect with business opportunities</h2>
-    </div>
-    <div class="image-caption-grid">
-      <figure><img src={media.meeting} alt="Business networking meeting" loading="lazy" /><figcaption><strong>International networking</strong><span>B2B meetings, trade missions, exhibitions and commercial matchmaking opportunities.</span></figcaption></figure>
-      <figure><img src={media.port} alt="Global trade and logistics" loading="lazy" /><figcaption><strong>Trade exhibitions</strong><span>Participate in trade exhibitions and commercial events.</span></figcaption></figure>
-      <figure><img src={media.produce} alt="Kenyan export products" loading="lazy" /><figcaption><strong>Market intelligence</strong><span>Access market intelligence and international business opportunities, market information and export guidance.</span></figcaption></figure>
-      <figure><img src={media.port} alt="Cargo consolidation and international shipping" loading="lazy" /><figcaption><strong>Cargo consolidation and international distribution</strong><span>Coordinate shared shipments and destination distribution.</span></figcaption></figure>
-      <figure><img src={media.warehouse} alt="Last-mile fulfilment and warehouse operations" loading="lazy" /><figcaption><strong>Last-mile delivery and fulfilment</strong><span>Coordinate destination delivery and fulfilment services.</span></figcaption></figure>
+  <PageHero eyebrow="Trade services · Export support" title="Everything Your Business Needs to Expand Beyond Kenya" intro="Through our network of trade partners and service providers, members can access practical business support for international trade." image={photos.warehouse.src} alt="Warehouse staff walking between racks of packaged goods" primaryHref="/service-quote/" primaryLabel="Get a Service Quote" secondaryHref="/export-consultation/" secondaryLabel="Request an Export Consultation" priority={true} />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="eyebrow">How we help your business grow</p>
+        <h2>Access practical services for international trade</h2>
+      </div>
+      <div class="cards cards--3">
+        <PhotoTile id="buyer-connections" eyebrow="01 · Market access" title="Access international buyers" body="Connect with potential importers, distributors, supermarkets, wholesalers and commercial buyers in Dubai and the wider GCC." href="/buyers/" linkLabel="Explore buyer connections" />
+        <PhotoTile eyebrow="02 · Due diligence" title="Verified buyer and business checks" body="Obtain buyer verification and business due diligence support before committing your products or money to international transactions." href="/trade-protection/" linkLabel="Explore trade protection" />
+        <PhotoTile id="warehousing" eyebrow="03 · Warehousing" title="Warehousing and cold-chain facilities" body="Access warehousing, cold storage and frozen storage solutions, cargo consolidation and distribution support in destination markets." href="/service-quote/" linkLabel="Request a storage quotation" />
+        <PhotoTile id="logistics" eyebrow="04 · International logistics" title="International logistics and delivery" body="Access freight forwarding, customs clearance, cargo handling, shipment tracking and last-mile distribution." href="/service-quote/" linkLabel="Request a logistics quotation" />
+        <PhotoTile eyebrow="05 · Trade documentation" title="Export documentation and compliance guidance" body="Access export documentation guidance, contract review and practical support for your international transaction." href="/export-consultation/" linkLabel="Request export guidance" />
+        <PhotoTile eyebrow="06 · Trade protection" title="Trade protection and payment support" body="Access guidance on transaction risks, contract supervision and suitable payment-security or insurance arrangements." href="/trade-protection/" linkLabel="Understand transaction support" />
+      </div>
     </div>
   </section>
-  <section class="editorial-section editorial-container service-cta">
-    <PhotoFeature eyebrow="REQUEST A SERVICE" title="Tell us what your business needs" body="Share your product, buyer details, shipment size, destination, and payment terms. Our team will help you identify the support your transaction needs—from checking the buyer and reviewing documentation to coordinating storage and delivery." image={media.coordination} alt="Logistics professionals coordinating a shipment" href="/service-quote/" label="Get a Service Quote" />
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <PhotoFeature eyebrow="Warehousing and distribution" title="Storage and consolidation in destination markets" body="Access ambient, chilled and frozen storage solutions, cargo consolidation and distribution support, coordinated with the freight and clearance your shipment needs." image={photos.forklift.src} alt="A forklift operator moving stacked pallets in a busy warehouse" reverse={true} href="/service-quote/" label="Request a storage quotation" />
+    </div>
   </section>
-  <p class="editorial-container editorial-note">Services depend on location, capacity, product requirements, and provider terms. Discounts apply only to specified eligible services. Duties, taxes, government charges, airline or shipping-line charges, and other third-party costs are excluded unless expressly included in your quotation.</p>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="eyebrow">Additional trade support</p>
+        <h2>Connect with business opportunities</h2>
+      </div>
+      <div class="cards cards--5">
+        <PhotoTile title="International networking" body="B2B meetings, trade missions, exhibitions and commercial matchmaking opportunities." />
+        <PhotoTile title="Trade exhibitions" body="Participate in trade exhibitions and commercial events." />
+        <PhotoTile title="Market intelligence" body="Access market intelligence and international business opportunities, market information and export guidance." />
+        <PhotoTile title="Cargo consolidation and international distribution" body="Coordinate shared shipments and destination distribution." />
+        <PhotoTile title="Last-mile delivery and fulfilment" body="Coordinate destination delivery and fulfilment services." />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <PhotoFeature eyebrow="Request a service" title="Tell us what your business needs" body="Share your product, buyer details, shipment size, destination, and payment terms. Our team will help you identify the support your transaction needs—from checking the buyer and reviewing documentation to coordinating storage and delivery." image={photos.reeferTrucks.src} alt="A row of refrigerated freight trucks parked at a logistics yard" href="/service-quote/" label="Get a Service Quote" />
+      <p class="note">Services depend on location, capacity, product requirements, and provider terms. Discounts apply only to specified eligible services. Duties, taxes, government charges, airline or shipping-line charges, and other third-party costs are excluded unless expressly included in your quotation.</p>
+    </div>
+  </section>
 </SitePage>

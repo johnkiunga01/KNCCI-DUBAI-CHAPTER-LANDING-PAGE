@@ -3,10 +3,20 @@ import Icon from './Icon.astro';
 const { simple = false } = Astro.props;
 const activePage = (path: string) => Astro.url.pathname === path ? 'page' : undefined;
 ---
-<header class="site-header container">
-  <a class="brand brand--wordmark" href="/" aria-label="Kenya Pavilion Dubai home">
-    <span>KENYA PAVILION</span>
-    <small>DUBAI · UNITED ARAB EMIRATES</small>
+<div class="topbar">
+  <div class="topbar__inner">
+    <span>Facilitated through the KNCCI Dubai Chapter</span>
+    <span class="topbar__links">
+      <a href="tel:+971543858000">+971 54 385 8000</a>
+      <a href="/assets/kncci-dubai-chapter-profile.pdf" download="Kenya-Pavilion-Profile.pdf">Pavilion profile (PDF)</a>
+    </span>
+  </div>
+</div>
+<header class="site-header">
+  <div class="site-header__inner">
+  <a class="brand" href="/" aria-label="Kenya Pavilion Dubai home">
+    <span class="brand__name">Kenya Pavilion</span>
+    <span class="brand__place">Dubai · UAE</span>
   </a>
   {simple ? (
     <a class="back-link" href="/" aria-label="Back to pavilion">
@@ -25,33 +35,34 @@ const activePage = (path: string) => Astro.url.pathname === path ? 'page' : unde
         <a href="/trade-protection/" aria-current={activePage('/trade-protection/')}>Trade Protection</a>
         <a href="/resources/" aria-current={activePage('/resources/')}>Resources</a>
         <a href="/contact/" aria-current={activePage('/contact/')}>Contact</a>
-        <a class="nav-register" href="/register/">Register Free <Icon name="arrow-up-right" /></a>
       </nav>
+      <a class="nav-register" href="/register/">Register free <Icon name="arrow-right" /></a>
       <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="mobile-menu" aria-expanded="false">
         <Icon name="list" />
       </button>
       <dialog id="mobile-menu" class="mobile-menu" aria-label="Pavilion navigation">
         <div class="menu-heading">
-          <a class="brand brand--wordmark" href="/" aria-label="Kenya Pavilion home">
-            <span>KENYA PAVILION</span><small>DUBAI · UAE</small>
+          <a class="brand" href="/" aria-label="Kenya Pavilion home">
+            <span class="brand__name">Kenya Pavilion</span><span class="brand__place">Dubai · UAE</span>
           </a>
           <button type="button" class="menu-close" aria-label="Close navigation"><Icon name="x" /></button>
         </div>
         <nav aria-label="Mobile navigation">
-          <a href="/about/" aria-current={activePage('/about/')}>About the Pavilion <Icon name="arrow-up-right" /></a>
-          <a href="/export-opportunities/" aria-current={activePage('/export-opportunities/')}>Export Opportunities <Icon name="arrow-up-right" /></a>
-          <a href="/services/" aria-current={activePage('/services/')}>Trade Services <Icon name="arrow-up-right" /></a>
-          <a href="/trade-protection/" aria-current={activePage('/trade-protection/')}>Trade Protection <Icon name="arrow-up-right" /></a>
-          <a href="/membership/" aria-current={activePage('/membership/')}>Membership <Icon name="arrow-up-right" /></a>
-          <a href="/how-it-works/" aria-current={activePage('/how-it-works/')}>How It Works <Icon name="arrow-up-right" /></a>
-          <a href="/buyers/" aria-current={activePage('/buyers/')}>International Buyers <Icon name="arrow-up-right" /></a>
-          <a href="/resources/" aria-current={activePage('/resources/')}>News & Resources <Icon name="arrow-up-right" /></a>
-          <a href="/faq/" aria-current={activePage('/faq/')}>FAQs <Icon name="arrow-up-right" /></a>
-          <a href="/contact/" aria-current={activePage('/contact/')}>Contact <Icon name="arrow-up-right" /></a>
-          <a class="button button--primary" href="/register/">Register Free <Icon name="arrow-up-right" /></a>
+          <a href="/about/" aria-current={activePage('/about/')}>About the Pavilion</a>
+          <a href="/export-opportunities/" aria-current={activePage('/export-opportunities/')}>Export Opportunities</a>
+          <a href="/services/" aria-current={activePage('/services/')}>Trade Services</a>
+          <a href="/trade-protection/" aria-current={activePage('/trade-protection/')}>Trade Protection</a>
+          <a href="/membership/" aria-current={activePage('/membership/')}>Membership</a>
+          <a href="/how-it-works/" aria-current={activePage('/how-it-works/')}>How It Works</a>
+          <a href="/buyers/" aria-current={activePage('/buyers/')}>International Buyers</a>
+          <a href="/resources/" aria-current={activePage('/resources/')}>News & Resources</a>
+          <a href="/faq/" aria-current={activePage('/faq/')}>FAQs</a>
+          <a href="/contact/" aria-current={activePage('/contact/')}>Contact</a>
+          <a class="button button--primary" href="/register/">Register free <Icon name="arrow-right" /></a>
           <a class="profile-download" href="/assets/kncci-dubai-chapter-profile.pdf" download="Kenya-Pavilion-Profile.pdf">Download Pavilion Profile <Icon name="download-simple" /></a>
         </nav>
       </dialog>
     </>
   )}
+  </div>
 </header>

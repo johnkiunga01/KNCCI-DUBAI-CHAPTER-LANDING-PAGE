@@ -3,20 +3,22 @@ import SitePage from '../components/SitePage.astro';
 import PageHero from '../components/PageHero.astro';
 import PhotoFeature from '../components/PhotoFeature.astro';
 import PhotoTile from '../components/PhotoTile.astro';
+import CtaBand from '../components/CtaBand.astro';
 import Button from '../components/Button.astro';
-import { media } from '../data/media';
+import Icon from '../components/Icon.astro';
+import { photos } from '../data/media';
 ---
 <SitePage
   title="Kenya Pavilion Dubai | Connect Kenyan Businesses to UAE & GCC Markets"
   description="Discover Kenya Pavilion Dubai, a trade platform connecting Kenyan exporters, manufacturers, farmers and SMEs with international buyers, UAE and GCC markets, warehousing, logistics, buyer verification and trade support. Register free today."
-  image={media.hero}
+  image={photos.heroDubaiCreek.src}
 >
   <PageHero
-    eyebrow="KENYA PAVILION DUBAI · CONNECT • TRADE • GROW"
+    eyebrow="Kenya Pavilion Dubai · Connect • Trade • Grow"
     title="Connecting Kenyan Businesses to Dubai and Global Markets"
     intro="Your gateway to international buyers, export markets, trade opportunities, business partnerships and integrated logistics solutions across the UAE and GCC."
-    image={media.hero}
-    alt="Photograph illustrating the Pavilion international trade and market-access focus"
+    image={photos.heroDubaiCreek.src}
+    alt="Dubai's skyline at golden hour seen across the creek, with a traditional trading dhow on the water"
     primaryHref="/register/"
     primaryLabel="Register for Free"
     secondaryHref="/membership/"
@@ -25,150 +27,157 @@ import { media } from '../data/media';
     priority={true}
   />
 
-  <section class="editorial-section editorial-container home-intro">
-    <div class="section-kicker">
-      <p class="eyebrow">ABOUT KENYA PAVILION DUBAI</p>
-      <h2>A Gateway to International Trade and Business Opportunities</h2>
+  <section class="section">
+    <div class="wrap split">
+      <div class="split__lead">
+        <p class="eyebrow">About Kenya Pavilion Dubai</p>
+        <h2>A Gateway to International Trade and Business Opportunities</h2>
+      </div>
+      <div class="split__body prose">
+        <p>Kenya Pavilion Dubai is a business and trade facilitation platform established to connect Kenyan businesses with international markets, particularly the United Arab Emirates (UAE), the Gulf Cooperation Council (GCC) and other global trading destinations.</p>
+        <p>Facilitated through the Kenya National Chamber of Commerce and Industry (KNCCI) Dubai Chapter, the Pavilion provides a coordinated platform where exporters, manufacturers, farmers, cooperatives, SMEs, investors, buyers and commercial partners can connect and access practical business support.</p>
+        <a class="text-link" href="/about/">Discover the Pavilion <Icon name="arrow-right" /></a>
+      </div>
     </div>
-    <div class="home-intro__copy">
-      <p>Kenya Pavilion Dubai is a business and trade facilitation platform established to connect Kenyan businesses with international markets, particularly the United Arab Emirates (UAE), the Gulf Cooperation Council (GCC) and other global trading destinations.</p>
-      <p>Facilitated through the Kenya National Chamber of Commerce and Industry (KNCCI) Dubai Chapter, the Pavilion provides a coordinated platform where exporters, manufacturers, farmers, cooperatives, SMEs, investors, buyers and commercial partners can connect and access practical business support.</p>
-      <a class="text-link" href="/about/">Discover the Pavilion <span aria-hidden="true">→</span></a>
+    <div class="wrap">
+      <PhotoFeature
+        eyebrow="Our mission"
+        title="Making international trade more accessible"
+        body="Our mission is to make international trade more accessible, commercially secure and profitable for Kenyan businesses."
+        image={photos.packing.src}
+        alt="Kenyan fresh produce being prepared and packed for export"
+        href="/about/"
+        label="Learn about our mission"
+      />
     </div>
   </section>
 
-  <PhotoFeature
-    eyebrow="OUR MISSION"
-    title="Making international trade more accessible"
-    body="Our mission is to make international trade more accessible, commercially secure and profitable for Kenyan businesses."
-    image={media.produce}
-    alt="Kenyan fresh produce being prepared and packed for export"
-    href="/about/"
-    label="Learn about our mission"
-  />
-
-  <section class="editorial-section editorial-container">
-    <div class="section-heading">
-      <p class="eyebrow">WHY JOIN KENYA PAVILION DUBAI?</p>
-      <h2>Everything Your Business Needs to Expand Beyond Kenya</h2>
-      <p>Expand your market. Find new buyers. Protect your transactions. Grow your business internationally.</p>
+  <section class="section section--soft">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="eyebrow">Why join Kenya Pavilion Dubai?</p>
+        <h2>Everything Your Business Needs to Expand Beyond Kenya</h2>
+        <p>Expand your market. Find new buyers. Protect your transactions. Grow your business internationally.</p>
+      </div>
+      <div class="cards cards--4">
+        <PhotoTile image={photos.handshake.src} alt="Two business partners shaking hands across a desk" eyebrow="01 · Market access" title="Access international buyers" body="Connect with potential importers, distributors, supermarkets, wholesalers and commercial buyers in Dubai and the wider GCC." href="/services/#buyer-connections" />
+        <PhotoTile image={photos.coldStorage.src} alt="Racks inside a clean temperature-controlled storage room" eyebrow="02 · Cold chain" title="Warehousing and cold-chain facilities" body="Access ambient, chilled and frozen storage solutions, cargo consolidation and distribution support in destination markets." href="/services/#warehousing" />
+        <PhotoTile image={photos.containerShip.src} alt="Aerial view of a loaded container ship crossing open sea" eyebrow="03 · Logistics" title="International logistics and delivery" body="Access freight forwarding, customs clearance, cargo handling, shipment tracking and last-mile distribution." href="/services/#logistics" />
+        <PhotoTile image={photos.signing.src} alt="A hand signing a formal contract with a pen" eyebrow="04 · Trade support" title="Trade protection and payment support" body="Access guidance on transaction risks, contract supervision and suitable payment-security or insurance arrangements." href="/trade-protection/" />
+      </div>
+      <div class="section-foot"><a class="text-link" href="/services/">Explore all Pavilion services <Icon name="arrow-right" /></a></div>
     </div>
-    <div class="photo-mosaic photo-mosaic--services">
-      <PhotoTile image={media.meeting} alt="Business professionals meeting and discussing commercial opportunities" eyebrow="01 · MARKET ACCESS" title="Access international buyers" body="Connect with potential importers, distributors, supermarkets, wholesalers and commercial buyers in Dubai and the wider GCC." href="/services/#buyer-connections" />
-      <PhotoTile image={media.coldStorage} alt="Temperature-controlled storage facility" eyebrow="02 · COLD CHAIN" title="Warehousing and cold-chain facilities" body="Access ambient, chilled and frozen storage solutions, cargo consolidation and distribution support in destination markets." href="/services/#warehousing" />
-      <PhotoTile image={media.port} alt="Container terminal and international cargo handling" eyebrow="03 · LOGISTICS" title="International logistics and delivery" body="Access freight forwarding, customs clearance, cargo handling, shipment tracking and last-mile distribution." href="/services/#logistics" />
-      <PhotoTile image={media.coordination} alt="Trade and logistics professionals coordinating an export shipment" eyebrow="04 · TRADE SUPPORT" title="Trade protection and payment support" body="Access guidance on transaction risks, contract supervision and suitable payment-security or insurance arrangements." href="/trade-protection/" />
-    </div>
-    <div class="section-link-row"><a class="text-link" href="/services/">Explore all Pavilion services <span aria-hidden="true">→</span></a></div>
   </section>
 
-  <section class="editorial-section editorial-container">
-    <div class="section-heading">
-      <p class="eyebrow">WHO CAN BENEFIT?</p>
-      <h2>An International Business Platform for Every Sector</h2>
-      <p>The Pavilion welcomes small businesses, farmers, cooperatives and established companies, as well as international buyers and strategic partners.</p>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="eyebrow">Who can benefit?</p>
+        <h2>An International Business Platform for Every Sector</h2>
+        <p>The Pavilion welcomes small businesses, farmers, cooperatives and established companies, as well as international buyers and strategic partners.</p>
+      </div>
+      <div class="cards cards--3">
+        <PhotoTile eyebrow="Producers" title="Farmers and cooperatives" body="Agricultural producers seeking international buyers." href="/export-opportunities/" />
+        <PhotoTile eyebrow="Industry" title="Manufacturers" body="Companies looking for international distributors and markets." href="/export-opportunities/" />
+        <PhotoTile eyebrow="Business" title="SMEs and entrepreneurs" body="Small businesses ready to expand internationally." href="/membership/" />
+        <PhotoTile eyebrow="Trade" title="Importers and exporters" body="Businesses requiring cross-border trade and logistics support." href="/services/" />
+        <PhotoTile eyebrow="Global sourcing" title="International buyers" body="Importers, wholesalers, retailers and distributors looking for Kenyan products." href="/buyers/" />
+        <PhotoTile eyebrow="Partnerships" title="Investors and business partners" body="Organisations seeking trade, investment and strategic partnerships." href="/contact/" />
+      </div>
     </div>
-    <div class="photo-mosaic photo-mosaic--audiences">
-      <PhotoTile image={media.produce} alt="Fresh Kenyan agricultural produce ready for export" eyebrow="PRODUCERS" title="Farmers and cooperatives" body="Agricultural producers seeking international buyers." href="/export-opportunities/" />
-      <PhotoTile image={media.textile} alt="Textile manufacturing and production" eyebrow="INDUSTRY" title="Manufacturers" body="Companies looking for international distributors and markets." href="/export-opportunities/" />
-      <PhotoTile image={media.meeting} alt="Entrepreneurs and business people in a meeting" eyebrow="BUSINESS" title="SMEs and entrepreneurs" body="Small businesses ready to expand internationally." href="/membership/" />
-      <PhotoTile image={media.warehouse} alt="Warehouse workers managing goods for distribution" eyebrow="TRADE" title="Importers and exporters" body="Businesses requiring cross-border trade and logistics support." href="/buyers/" />
-      <PhotoTile image={media.meeting} alt="International buyer and seller meeting" eyebrow="GLOBAL SOURCING" title="International buyers" body="Importers, wholesalers, retailers and distributors looking for Kenyan products." href="/buyers/" />
-      <PhotoTile image={media.port} alt="International trade and logistics" eyebrow="PARTNERSHIPS" title="Investors and business partners" body="Organisations seeking trade, investment and strategic partnerships." href="/contact/" />
-    </div>
-    <div class="section-link-row"><a class="text-link" href="/export-opportunities/">Explore export sectors <span aria-hidden="true">→</span></a></div>
   </section>
 
-  <PhotoFeature
-    eyebrow="WHY DUBAI? WHY THE GCC?"
-    title="A strategic gateway connecting markets"
-    body="Dubai is strategically positioned as an international trading, logistics and distribution hub connecting Africa, Asia, Europe and the Middle East. Through Kenya Pavilion Dubai, businesses can explore opportunities to access the United Arab Emirates, Saudi Arabia, Qatar, Oman, Bahrain, Kuwait and other international markets."
-    image={media.dubai}
-    alt="Dubai's modern commercial skyline"
-    reverse={true}
-    href="/export-opportunities/"
-    label="Explore target markets"
-  />
+  <section class="section section--soft">
+    <div class="wrap">
+      <PhotoFeature
+        eyebrow="Why Dubai? Why the GCC?"
+        title="A strategic gateway connecting markets"
+        body="Dubai is strategically positioned as an international trading, logistics and distribution hub connecting Africa, Asia, Europe and the Middle East. Through Kenya Pavilion Dubai, businesses can explore opportunities to access the United Arab Emirates, Saudi Arabia, Qatar, Oman, Bahrain, Kuwait and other international markets."
+        image={photos.dubaiDowntown.src}
+        alt="Dubai's downtown business district and its towers"
+        reverse={true}
+        href="/export-opportunities/"
+        label="Explore target markets"
+      />
+    </div>
+  </section>
 
-  <section class="membership-band">
-    <div class="editorial-container">
-      <div class="section-heading section-heading--light">
-        <p class="eyebrow">MEMBERSHIP</p>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="eyebrow">Membership</p>
         <h2>Choose Your Membership. Start Trading Globally.</h2>
         <p>Start with free Basic registration or explore enhanced Prime membership.</p>
       </div>
-      <div class="membership-photo-panels">
-        <article class="membership-photo-panel membership-photo-panel--basic">
-          <img src={media.produce} alt="Kenyan produce being prepared for international export" loading="lazy" />
-          <div class="membership-photo-panel__copy">
-            <p class="eyebrow">FREE REGISTRATION</p>
-            <h3>Basic Membership</h3>
-            <p>Ideal for new exporters, SMEs, farmers, cooperatives and businesses exploring international trade.</p>
-            <strong>10% eligible service discounts</strong>
-            <a class="button button--white" href="/register/">Register for Free <span aria-hidden="true">→</span></a>
-          </div>
+      <div class="tiers">
+        <article class="tier">
+          <p class="eyebrow">Free registration</p>
+          <h3>Basic Membership</h3>
+          <p>Ideal for new exporters, SMEs, farmers, cooperatives and businesses exploring international trade.</p>
+          <p class="tier__figure"><strong>10%</strong> eligible service discounts</p>
+          <Button href="/register/" label="Register for Free" variant="primary" />
         </article>
-        <article class="membership-photo-panel membership-photo-panel--prime">
-          <img src={media.meeting} alt="International business partners discussing trade opportunities" loading="lazy" />
-          <div class="membership-photo-panel__copy">
-            <p class="eyebrow">ENHANCED SUPPORT</p>
-            <h3>Prime Membership</h3>
-            <p>For established exporters and businesses with regular international trade requirements.</p>
-            <strong>40% eligible service discounts</strong>
-            <a class="button button--white" href="/membership/">Explore Prime Membership <span aria-hidden="true">→</span></a>
-          </div>
+        <article class="tier tier--featured">
+          <p class="eyebrow">Enhanced support</p>
+          <h3>Prime Membership</h3>
+          <p>For established exporters and businesses with regular international trade requirements.</p>
+          <p class="tier__figure"><strong>40%</strong> eligible service discounts</p>
+          <Button href="/membership/" label="Explore Prime Membership" variant="white" />
         </article>
       </div>
-      <p class="membership-band__note">Membership eligibility, fees, service availability and discount terms should be reviewed before registration. KNCCI Gold verification and paid Prime upgrade conditions are separate processes.</p>
+      <p class="note">Membership eligibility, fees, service availability and discount terms should be reviewed before registration. KNCCI Gold verification and paid Prime upgrade conditions are separate processes.</p>
     </div>
   </section>
 
-  <PhotoFeature
-    eyebrow="FOR INTERNATIONAL BUYERS"
-    title="Are You an International Buyer Looking for Kenyan Products?"
-    body="Kenya Pavilion Dubai connects international buyers with Kenyan producers, manufacturers, cooperatives and exporters. Whether you are a supermarket, wholesaler, distributor, importer, hotel supplier or food-processing company, our platform helps you explore sourcing opportunities from Kenya."
-    image={media.warehouse}
-    alt="Warehouse staff managing products for distribution to buyers"
-    href="/buyer-registration/"
-    label="Register as an International Buyer"
-  />
-
-  <section class="editorial-section editorial-container home-journey">
-    <div class="section-heading">
-      <p class="eyebrow">HOW IT WORKS</p>
-      <h2>From Registration to International Business Opportunities</h2>
+  <section class="section section--soft">
+    <div class="wrap">
+      <PhotoFeature
+        eyebrow="For international buyers"
+        title="Are You an International Buyer Looking for Kenyan Products?"
+        body="Kenya Pavilion Dubai connects international buyers with Kenyan producers, manufacturers, cooperatives and exporters. Whether you are a supermarket, wholesaler, distributor, importer, hotel supplier or food-processing company, our platform helps you explore sourcing opportunities from Kenya."
+        image={photos.supermarket.src}
+        alt="Fresh vegetables and greens displayed on supermarket shelves"
+        href="/buyer-registration/"
+        label="Register as an International Buyer"
+      />
     </div>
-    <ol class="numbered-steps numbered-steps--three">
-      <li><span>01</span><h3>Submit your registration request</h3><p>Register your business through our online platform using the free Basic registration form or an eligible paid membership application.</p></li>
-      <li><span>02</span><h3>Complete your business profile</h3><p>Provide your company registration details, products or services, business location, contact information and relevant business documents.</p></li>
-      <li><span>03</span><h3>Verification and approval</h3><p>Our team reviews the submitted information and verifies membership eligibility and relevant business details.</p></li>
-    </ol>
-    <a class="text-link" href="/how-it-works/">See all procedures <span aria-hidden="true">→</span></a>
   </section>
 
-  <section class="institutional-strip">
-    <div class="editorial-container institutional-strip__inner">
-      <img src={media.logo} alt="Kenya National Chamber of Commerce and Industry" loading="lazy" />
+  <section class="section">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="eyebrow">How it works</p>
+        <h2>From Registration to International Business Opportunities</h2>
+      </div>
+      <ol class="steps steps--3">
+        <li><span class="steps__num">01</span><h3>Submit your registration request</h3><p>Register your business through our online platform using the free Basic registration form or an eligible paid membership application.</p></li>
+        <li><span class="steps__num">02</span><h3>Complete your business profile</h3><p>Provide your company registration details, products or services, business location, contact information and relevant business documents.</p></li>
+        <li><span class="steps__num">03</span><h3>Verification and approval</h3><p>Our team reviews the submitted information and verifies membership eligibility and relevant business details.</p></li>
+      </ol>
+      <div class="section-foot"><a class="text-link" href="/how-it-works/">See all procedures <Icon name="arrow-right" /></a></div>
+    </div>
+  </section>
+
+  <section class="institutional">
+    <div class="wrap institutional__inner">
       <div>
-        <p class="eyebrow">INSTITUTIONAL CONNECTION</p>
+        <p class="eyebrow">Institutional connection</p>
         <h2>Facilitated through the KNCCI Dubai Chapter</h2>
         <p>Explore the Pavilion's institutional support, trade partners and service-provider network.</p>
       </div>
-      <a class="text-link" href="/about/#institutional-support">About our network <span aria-hidden="true">→</span></a>
+      <a class="text-link" href="/about/#institutional-support">About our network <Icon name="arrow-right" /></a>
     </div>
   </section>
 
-  <section class="closing-banner">
-    <img src={media.port} alt="International shipping containers at a commercial port" loading="lazy" />
-    <div class="closing-banner__copy">
-      <p class="eyebrow">CONNECT • TRADE • GROW</p>
-      <h2>Your Business Deserves a Global Market.</h2>
-      <p>Kenya Pavilion Dubai opens the door. From finding international buyers to managing exports, logistics, warehousing and trade support, we bring the connections and services that help Kenyan businesses grow beyond borders.</p>
-      <h3>Start Your International Trade Journey Today.</h3>
-      <div class="actions">
-        <Button href="/register/" label="Register Free" variant="white" />
-        <Button href="/membership/" label="Explore Membership" variant="outline" />
-      </div>
-    </div>
-  </section>
+  <CtaBand
+    eyebrow="Connect • Trade • Grow"
+    title="Your Business Deserves a Global Market."
+    body="Kenya Pavilion Dubai opens the door. From finding international buyers to managing exports, logistics, warehousing and trade support, we bring the connections and services that help Kenyan businesses grow beyond borders."
+    image={photos.portCranes.src}
+    alt="Container cranes at a busy port at sunset"
+  >
+    <p slot="extra" class="cta-band__sub">Start Your International Trade Journey Today.</p>
+    <Button href="/register/" label="Register Free" variant="primary" />
+    <Button href="/membership/" label="Explore Membership" variant="ghost-light" />
+  </CtaBand>
 </SitePage>

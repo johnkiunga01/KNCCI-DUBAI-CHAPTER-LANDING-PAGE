@@ -1,18 +1,71 @@
-export const media = {
-  hero: "/assets/hero-1536.webp",
-  dubai: "https://images.pexels.com/photos/29343563/pexels-photo-29343563.jpeg?cs=srgb&dl=pexels-yousaf-abbasi-3719018-29343563.jpg&fm=jpg",
-  produce: "/assets/packing-800.webp",
-  packing: "/assets/packing-480.webp",
-  coordination: "/assets/coordination-900.webp",
-  flowers: "https://images.pexels.com/photos/4596846/pexels-photo-4596846.jpeg?cs=srgb&dl=pexels-maksgelatin-4596846.jpg&fm=jpg",
-  coffee: "https://images.pexels.com/photos/7125616/pexels-photo-7125616.jpeg?cs=srgb&dl=pexels-michael-burrows-7125616.jpg&fm=jpg",
-  port: "https://images.pexels.com/photos/28438301/pexels-photo-28438301.jpeg?cs=srgb&dl=pexels-simon-r-minshall-1673444001-28438301.jpg&fm=jpg",
-  meeting: "https://images.pexels.com/photos/4342498/pexels-photo-4342498.jpeg?cs=srgb&dl=pexels-edmond-dantes-4342498.jpg&fm=jpg",
-  coldStorage: "https://images.pexels.com/photos/5953713/pexels-photo-5953713.jpeg?cs=srgb&dl=pexels-shvetsa-5953713.jpg&fm=jpg",
-  textile: "https://images.pexels.com/photos/31321017/pexels-photo-31321017.jpeg?cs=srgb&dl=pexels-equalstock-31321017.jpg&fm=jpg",
-  warehouse: "https://images.pexels.com/photos/4487383/pexels-photo-4487383.jpeg?cs=srgb&dl=pexels-tiger-lily-4487383.jpg&fm=jpg",
-  livestock: "https://images.pexels.com/photos/33567120/pexels-photo-33567120.jpeg",
-  meatProcessing: "https://images.pexels.com/photos/7163987/pexels-photo-7163987.jpeg",
-  logo: "/assets/kncci-logo.png",
-  brochure: "/assets/kncci-dubai-chapter-profile.pdf",
+// Every photograph is used exactly once across the site. Pexels images are served
+// from the Pexels CDN at the width each slot needs; see the credits on /resources/.
+type Photo = { src: string; credit: string; subject: string };
+
+const pexels = (id: number, width: number, credit: string, subject: string): Photo => ({
+  src: `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${width}`,
+  credit,
+  subject,
+});
+const local = (src: string, subject: string): Photo => ({ src, credit: 'Kenya Pavilion', subject });
+
+export const photos = {
+  // Home
+  heroDubaiCreek: pexels(19709725, 1800, 'Danish Sohail', 'Dubai skyline over the creek'),
+  packing: local('/assets/packing-800.webp', 'Kenyan produce packing'),
+  handshake: pexels(8921546, 900, 'Ron Lach', 'Business handshake'),
+  coldStorage: pexels(5953713, 900, 'Anna Shvets', 'Cold storage'),
+  containerShip: pexels(12530455, 900, 'K', 'Container ship at sea'),
+  signing: pexels(261621, 900, 'Pixabay', 'Contract signing'),
+  dubaiDowntown: pexels(29343563, 1400, 'Yousaf Abbasi', 'Dubai skyline'),
+  supermarket: pexels(2733918, 1400, 'Matheus Cenali', 'Supermarket produce'),
+  portCranes: pexels(33587048, 1800, 'thorl5', 'Port cranes at sunset'),
+  // About
+  conference: pexels(26202153, 1400, 'Loveleen Cherub', 'Business conference'),
+  nairobi: pexels(29069329, 1400, 'Ken Mwaura', 'Nairobi skyline'),
+  coordination: local('/assets/coordination-900.webp', 'Export shipment coordination'),
+  laptop: pexels(7821577, 1400, 'RDNE Stock project', 'Online forms'),
+  // Services
+  warehouse: pexels(4487383, 1400, 'Tiger Lily', 'Warehouse operations'),
+  forklift: pexels(17229385, 1400, 'Léster Lau', 'Forklift and pallets'),
+  reeferTrucks: pexels(27099094, 1400, 'Tom Jackson', 'Refrigerated trucks'),
+  // Export opportunities
+  avocados: pexels(15880830, 1400, 'David Rado', 'Avocados at market'),
+  mangoes: pexels(30893290, 900, 'Matheus Bertelli', 'Mangoes'),
+  teaPickers: pexels(30541314, 900, 'Fatima Yusuf', 'Tea pickers'),
+  livestock: pexels(33567120, 900, 'Japhet Kweba', 'Cattle'),
+  flowers: pexels(4596846, 900, 'Maksim Goncharenok', 'Greenhouse flowers'),
+  leather: pexels(9744735, 900, 'Victor Parra', 'Leather goods'),
+  macadamia: pexels(8162043, 900, 'Tony Wu', 'Macadamia nuts'),
+  dubaiMarina: pexels(28350360, 1400, 'Denys Gromov', 'Dubai Marina'),
+  abuDhabi: pexels(28448972, 900, 'Sergey Guk', 'Abu Dhabi skyline'),
+  riyadh: pexels(38096888, 900, 'Tayssir Kadamany', 'Riyadh skyline'),
+  portAerial: pexels(2231744, 900, 'Tom Fisk', 'Port from above'),
+  // Membership
+  businesswoman: pexels(10375930, 1400, 'RDNE Stock project', 'Business meeting'),
+  stamps: pexels(18687845, 1200, 'Ylanite Koppens', 'Office stamps and documents'),
+  // How it works
+  boardroom: pexels(1181370, 1400, 'Christina Morillo', 'Team meeting'),
+  consultation: pexels(4342498, 1400, 'Edmond Dantès', 'Consultation meeting'),
+  // Buyers
+  spiceSouk: pexels(16412108, 1400, 'AXP Photography', 'Dubai spice souk'),
+  pineapples: pexels(37880175, 900, 'Khulani Faniso', 'Pineapple harvest'),
+  coffeeCherries: pexels(13802103, 900, 'aleinad _0222', 'Coffee cherries'),
+  textile: pexels(31321017, 900, 'EqualStock IN', 'Textile production'),
+  packhouse: pexels(32578355, 1400, 'Jonathan David', 'Fruit packhouse'),
+  // Trade protection
+  contract: pexels(7841502, 1400, 'RDNE Stock project', 'Contract review'),
+  magnifier: pexels(7821675, 1200, 'RDNE Stock project', 'Document review'),
+  // Resources
+  coffeeSorting: pexels(7125616, 1400, 'Michael Burrows', 'Coffee sorting'),
+  tradeFair: pexels(35138560, 1400, 'Tahir Xəlfəquliyev', 'Trade exhibition'),
+  // Contact
+  businessBay: pexels(17238022, 1400, 'Walid Ahmad', 'Dubai Business Bay'),
 } as const;
+
+export const media = {
+  logo: '/assets/kncci-logo.png',
+  brochure: '/assets/kncci-dubai-chapter-profile.pdf',
+} as const;
+
+export const credits = Object.values(photos).filter((p) => p.credit !== 'Kenya Pavilion');

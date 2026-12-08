@@ -1,10 +1,11 @@
 ---
+import Icon from './Icon.astro';
 const {
   eyebrow,
   title,
   intro,
   image,
-  alt,
+  alt = '',
   primaryHref = '/register/',
   primaryLabel = 'Register Free',
   secondaryHref,
@@ -13,17 +14,21 @@ const {
   priority = false,
 } = Astro.props;
 ---
-<section class:list={['page-hero', 'page-hero--' + tone]}>
-  <div class="page-hero__copy">
-    <p class="eyebrow">{eyebrow}</p>
-    <h1>{title}</h1>
-    <p class="page-hero__intro">{intro}</p>
-    <div class="actions">
-      {primaryHref && <a class="button button--primary" href={primaryHref}>{primaryLabel}<span aria-hidden="true">→</span></a>}
-      {secondaryHref && <a class="button button--light-outline" href={secondaryHref}>{secondaryLabel}<span aria-hidden="true">→</span></a>}
+<section class:list={['hero', 'hero--' + tone, !image && 'hero--text']}>
+  <div class="hero__inner">
+    <div class="hero__copy">
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{title}</h1>
+      <p class="hero__intro">{intro}</p>
+      <div class="actions">
+        {primaryHref && <a class="button button--primary" href={primaryHref}>{primaryLabel}<Icon name="arrow-right" /></a>}
+        {secondaryHref && <a class={tone === 'dark' ? 'button button--ghost-light' : 'button button--tertiary'} href={secondaryHref}>{secondaryLabel}<Icon name="arrow-right" /></a>}
+      </div>
     </div>
+    {image && (
+      <figure class="hero__image">
+        <img src={image} alt={alt} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} decoding="async" />
+      </figure>
+    )}
   </div>
-  <figure class="page-hero__image">
-    <img src={image} alt={alt} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} />
-  </figure>
 </section>

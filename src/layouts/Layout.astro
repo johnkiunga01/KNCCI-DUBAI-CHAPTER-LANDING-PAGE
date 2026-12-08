@@ -1,11 +1,11 @@
 ---
-import '../styles/global.css';
+import '../styles/site.css';
 import '../styles/icons.css';
-import '../styles/overhaul.css';
+import { photos } from '../data/media';
 const {
   title = 'Kenya Pavilion Dubai | Connect Kenyan Businesses to UAE & GCC Markets',
   description = 'Kenya Pavilion Dubai connects Kenyan exporters, manufacturers, farmers and SMEs with international buyers, export markets, logistics and trade support.',
-  image = '/assets/hero-1536.webp',
+  image = photos.heroDubaiCreek.src,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, 'https://kenyadubaipavilion.com');
 const socialImage = image.startsWith('http') ? image : new URL(image, 'https://kenyadubaipavilion.com').href;
@@ -40,8 +40,9 @@ const structuredData = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
     <link rel="icon" type="image/png" href="/assets/kncci-logo.png" />
-    <link rel="preload" href="/fonts/Lato-Regular.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/Lato-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/IBMPlexSans-300.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/IBMPlexSans-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preconnect" href="https://images.pexels.com" />
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body>

@@ -1,0 +1,18 @@
+---
+// Polarity-flipped closing band on the dark brand surface. The optional image is
+// shown beside the copy, never as a decorative background.
+const { eyebrow, title, body, image, alt = '' } = Astro.props;
+---
+<section class:list={['cta-band', image && 'cta-band--image']}>
+  <div class="cta-band__inner">
+    <div class="cta-band__copy">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h2>{title}</h2>
+      {body && <p>{body}</p>}
+      <slot name="extra" />
+      <div class="actions"><slot /></div>
+      <slot name="after" />
+    </div>
+    {image && <figure class="cta-band__image"><img src={image} alt={alt} loading="lazy" decoding="async" /></figure>}
+  </div>
+</section>

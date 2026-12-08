@@ -3,38 +3,38 @@ import Icon from './Icon.astro';
 import { media } from '../data/media';
 ---
 <footer class="site-footer">
-  <div class="editorial-container footer-grid">
+  <div class="site-footer__inner">
     <div class="footer-brand">
-      <img src={media.logo} width="180" height="88" alt="Kenya National Chamber of Commerce and Industry" loading="lazy" />
-      <p class="eyebrow">KENYA PAVILION DUBAI</p>
-      <h2>Connecting Kenyan Businesses to Dubai and Global Markets.</h2>
+      <img src={media.logo} width="160" height="78" alt="Kenya National Chamber of Commerce and Industry" loading="lazy" />
+      <p class="footer-brand__title">Connecting Kenyan businesses to Dubai and global markets.</p>
       <p>Your gateway to international buyers, export markets, trade opportunities, business partnerships and integrated logistics solutions across the UAE and GCC.</p>
-      <a class="footer-profile" href={media.brochure} download="Kenya-Pavilion-Profile.pdf">Download Pavilion Profile <Icon name="download-simple" /></a>
     </div>
-    <div class="footer-nav">
-      <p class="eyebrow">EXPLORE</p>
+    <nav class="footer-col" aria-label="Footer: explore">
+      <p class="footer-label">Explore</p>
       <a href="/about/">About the Pavilion</a>
       <a href="/export-opportunities/">Export Opportunities</a>
       <a href="/services/">Trade Services</a>
       <a href="/trade-protection/">Trade Protection</a>
       <a href="/membership/">Membership</a>
+    </nav>
+    <nav class="footer-col" aria-label="Footer: get started">
+      <p class="footer-label">Get started</p>
       <a href="/how-it-works/">How It Works</a>
       <a href="/buyers/">International Buyers</a>
       <a href="/resources/">News & Resources</a>
       <a href="/faq/">FAQs</a>
-    </div>
-    <div class="footer-contact">
-      <p class="eyebrow">PAVILION CONTACT</p>
-      <h3>Kenya Pavilion</h3>
-      <p>Dubai, United Arab Emirates</p>
+      <a href="/register/">Register for Free</a>
+    </nav>
+    <div class="footer-col">
+      <p class="footer-label">Pavilion contact</p>
+      <p>Kenya Pavilion<br />Dubai, United Arab Emirates</p>
       <a href="tel:+971543858000">+971 54 385 8000</a>
       <a href="mailto:salat.ali@kenyachamber.or.ke">salat.ali@kenyachamber.or.ke</a>
-      <a href="https://kenyadubaipavilion.com">kenyadubaipavilion.com</a>
-      <a class="footer-register" href="/register/">Register for Free <Icon name="arrow-up-right" /></a>
+      <a href={media.brochure} download="Kenya-Pavilion-Profile.pdf">Download Pavilion Profile <Icon name="download-simple" /></a>
     </div>
   </div>
-  <div class="editorial-container footer-bottom">
-    <span>KENYA PAVILION DUBAI · CONNECT • TRADE • GROW</span>
+  <div class="site-footer__bottom">
+    <span>Kenya Pavilion Dubai · Connect • Trade • Grow</span>
     <span>Membership does not guarantee buyer orders or payment protection. Services are subject to applicable terms and availability.</span>
   </div>
 </footer>
