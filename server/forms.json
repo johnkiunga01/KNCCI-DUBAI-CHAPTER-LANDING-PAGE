@@ -318,5 +318,69 @@
     "success": "Request received. The Kenya Pavilion team will review your details.",
     "notificationInboxEnv": "KNCCI_REQUEST_INBOX",
     "replyToField": "email"
+  },
+  {
+    "requestType": "buyer",
+    "title": "Register as an International Buyer",
+    "route": "/buyer-registration",
+    "fields": [
+      {
+        "key": "contactName",
+        "label": "Contact name",
+        "control": "text",
+        "required": true
+      },
+      {
+        "key": "company",
+        "label": "Company / organisation",
+        "control": "text",
+        "required": true
+      },
+      {
+        "key": "email",
+        "label": "Business email",
+        "control": "email",
+        "required": true
+      },
+      {
+        "key": "telephone",
+        "label": "Telephone",
+        "control": "tel",
+        "required": true
+      },
+      {
+        "key": "buyerType",
+        "label": "Buyer type (importer, wholesaler, retailer, distributor, hotel supplier or food processor)",
+        "control": "text",
+        "required": true
+      },
+      {
+        "key": "productsRequired",
+        "label": "Products you are looking to source",
+        "control": "textarea",
+        "required": true
+      },
+      {
+        "key": "estimatedQuantity",
+        "label": "Estimated quantity or purchasing volume",
+        "control": "text",
+        "required": false
+      },
+      {
+        "key": "destinationMarket",
+        "label": "Destination market",
+        "control": "text",
+        "required": true
+      },
+      {
+        "key": "sourcingRequirements",
+        "label": "Product specifications or additional sourcing requirements",
+        "control": "textarea",
+        "required": false
+      }
+    ],
+    "success": "Buyer registration request received. The Kenya Pavilion team will review your sourcing requirements and advise on next steps.",
+    "notificationInboxEnv": "KNCCI_REQUEST_INBOX",
+    "replyToField": "email"
   }
 ]
