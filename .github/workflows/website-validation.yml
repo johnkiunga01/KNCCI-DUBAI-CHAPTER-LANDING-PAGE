@@ -27,3 +27,10 @@ jobs:
         run: npm run build
       - name: Prepare cPanel deployment package
         run: npm run package:cpanel
+      - name: Upload cPanel deployment package
+        uses: actions/upload-artifact@v4
+        with:
+          name: kenya-pavilion-cpanel-package
+          path: cpanel/
+          if-no-files-found: error
+          retention-days: 7
