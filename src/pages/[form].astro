@@ -12,6 +12,15 @@ export function getStaticPaths() {
   }));
 }
 const { form } = Astro.props;
+const formPhotos: Record<string, { src: string; alt: string }> = {
+  register: { src: photos.formRegister.src, alt: 'Workers sorting fresh produce on a packing line' },
+  gold: { src: photos.formGold.src, alt: 'A speaker presenting business results to a small audience' },
+  prime: { src: photos.formPrime.src, alt: 'A worker in safety gear inspecting products on a factory line' },
+  consultation: { src: photos.formConsultation.src, alt: 'Fresh green tea leaves in sunlight' },
+  quote: { src: photos.formQuote.src, alt: 'Two workers loading boxes into a delivery van' },
+  buyer: { src: photos.formBuyer.src, alt: 'Hands sorting fresh tea leaves at a processing table' },
+};
+const formPhoto = formPhotos[form.requestType];
 const autocomplete: Record<string, string> = {
   contactName: 'name',
   company: 'organization',
@@ -20,11 +29,12 @@ const autocomplete: Record<string, string> = {
 };
 ---
 
-<Layout title={form.title + " — Kenya Pavilion Dubai"} description={formDescriptions[form.requestType]} image={photos.heroDubaiCreek.src}>
+<Layout title={form.title + " — Kenya Pavilion Dubai"} description={formDescriptions[form.requestType]} image={formPhoto?.src ?? photos.heroDubaiCreek.src}>
   <Header simple />
   <main id="main" class="form-page">
     <div class="form-page__inner">
     <aside class="form-aside">
+      {formPhoto && <figure class="form-aside__image"><img src={formPhoto.src} alt={formPhoto.alt} loading="eager" decoding="async" /></figure>}
       <p class="eyebrow">Kenya Pavilion Dubai</p>
       <p class="form-aside__title">Connect your business to new opportunities.</p>
       <ol class="form-aside__steps">

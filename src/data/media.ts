@@ -61,6 +61,38 @@ export const photos = {
   tradeFair: pexels(35138560, 1400, 'Tahir Xəlfəquliyev', 'Trade exhibition'),
   // Contact
   businessBay: pexels(17238022, 1400, 'Walid Ahmad', 'Dubai Business Bay'),
+  // Home: who can benefit
+  coffeeFarmers: pexels(34792531, 900, 'Sami Kofer', 'Coffee farmers'),
+  bottlingPlant: pexels(36423802, 900, 'Keegan Checks', 'Manufacturing plant'),
+  fruitVendor: pexels(8475172, 900, 'Kampus Production', 'Small business owner'),
+  inventoryScan: pexels(4483941, 900, 'Tiger Lily', 'Warehouse inventory'),
+  buyerMeeting: pexels(30677596, 900, 'Ninthgrid', 'Buyer meeting'),
+  strategyMeeting: pexels(7414274, 900, 'RDNE Stock project', 'Strategy meeting'),
+  // Services cards
+  executives: pexels(12179672, 900, 'Libasse El Arbi Ndoye', 'Business discussion'),
+  marketCharts: pexels(5831666, 900, 'AlphaTradeZone', 'Financial analysis'),
+  produceBoxes: pexels(11678431, 900, 'Mark Stebnicki', 'Boxed produce for shipment'),
+  cargoPlanes: pexels(11593193, 900, 'Nikita Grishin', 'Cargo aircraft'),
+  inventoryTablet: pexels(4484042, 900, 'Tiger Lily', 'Shipment records'),
+  agreement: pexels(7414284, 900, 'RDNE Stock project', 'Agreement handshake'),
+  // About: strategic positioning
+  businesswomen: pexels(30690402, 900, 'Ninthgrid', 'Businesswomen at work'),
+  partnersHandshake: pexels(955395, 900, 'Cytonn Photography', 'Partnership handshake'),
+  cargoTakeoff: pexels(32010721, 900, 'Drinu Cutajar', 'Cargo plane take-off'),
+  // Trade protection cards
+  verificationMeeting: pexels(38649010, 900, 'mk_photoz', 'Business verification meeting'),
+  legalReview: pexels(7841797, 900, 'RDNE Stock project', 'Contract consultation'),
+  riskAdvice: pexels(8154580, 900, 'Cedric Fauntleroy', 'Advisory meeting'),
+  researchReport: pexels(7947854, 900, 'RDNE Stock project', 'Research document'),
+  // FAQ
+  supportTeam: pexels(8204317, 1400, 'Kampus Production', 'Support team'),
+  // Forms (one per form)
+  formRegister: pexels(8877381, 1000, 'Mark Stebnicki', 'Produce sorting line'),
+  formGold: pexels(9301257, 1000, 'Mikhail Nilov', 'Business presentation'),
+  formPrime: pexels(36423823, 1000, 'Keegan Checks', 'Production inspection'),
+  formConsultation: pexels(6870854, 1000, 'Quang Nguyen Vinh', 'Tea leaves'),
+  formQuote: pexels(4487486, 1000, 'Tiger Lily', 'Loading a delivery van'),
+  formBuyer: pexels(31756539, 1000, 'Gu Ko', 'Tea sorting'),
 } as const;
 
 export const media = {
