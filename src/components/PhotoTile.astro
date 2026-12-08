@@ -1,14 +1,25 @@
 ---
 const { image, alt, eyebrow, title, body, href } = Astro.props;
-const Tag = href ? 'a' : 'article';
 ---
-<Tag class="photo-tile" href={href}>
-  <img src={image} alt={alt} loading="lazy" />
-  <div class="photo-tile__shade"></div>
-  <div class="photo-tile__copy">
-    {eyebrow && <p class="photo-tile__eyebrow">{eyebrow}</p>}
-    <h3>{title}</h3>
-    {body && <p>{body}</p>}
-    {href && <span class="photo-tile__link">Explore <span aria-hidden="true">→</span></span>}
-  </div>
-</Tag>
+{href ? (
+  <a class="photo-tile" href={href}>
+    <img src={image} alt={alt} loading="lazy" />
+    <span class="photo-tile__shade"></span>
+    <span class="photo-tile__copy">
+      {eyebrow && <span class="photo-tile__eyebrow">{eyebrow}</span>}
+      <span class="photo-tile__title">{title}</span>
+      {body && <span class="photo-tile__body">{body}</span>}
+      <span class="photo-tile__link">Explore <span aria-hidden="true">→</span></span>
+    </span>
+  </a>
+) : (
+  <article class="photo-tile">
+    <img src={image} alt={alt} loading="lazy" />
+    <span class="photo-tile__shade"></span>
+    <span class="photo-tile__copy">
+      {eyebrow && <span class="photo-tile__eyebrow">{eyebrow}</span>}
+      <span class="photo-tile__title">{title}</span>
+      {body && <span class="photo-tile__body">{body}</span>}
+    </span>
+  </article>
+)}
