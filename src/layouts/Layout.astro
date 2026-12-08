@@ -1,13 +1,25 @@
 ---
 import '../styles/global.css';
 import '../styles/icons.css';
+import '../styles/overhaul.css';
 const {
-  title = 'Kenya Pavilion Dubai | Kenya Exports to UAE & GCC Markets',
-  description = 'Connect with international buyers and access export logistics, market guidance and trade support in the UAE and GCC. Register free or apply for Prime.',
+  title = 'Kenya Pavilion Dubai | Connect Kenyan Businesses to UAE & GCC Markets',
+  description = 'Kenya Pavilion Dubai connects Kenyan exporters, manufacturers, farmers and SMEs with international buyers, export markets, logistics and trade support.',
+  image = '/assets/hero-1536.webp',
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, 'https://kenyadubaipavilion.com');
+const socialImage = image.startsWith('http') ? image : new URL(image, 'https://kenyadubaipavilion.com').href;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Kenya Pavilion Dubai',
+  url: 'https://kenyadubaipavilion.com/',
+  email: 'salat.ali@kenyachamber.or.ke',
+  telephone: '+971543858000',
+  areaServed: ['United Arab Emirates', 'Gulf Cooperation Council', 'Kenya'],
+  description,
+};
 ---
-
 <!doctype html>
 <html lang="en">
   <head>
@@ -22,28 +34,18 @@ const canonical = new URL(Astro.url.pathname, 'https://kenyadubaipavilion.com');
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical.href} />
-    <meta property="og:image" content="https://kenyadubaipavilion.com/assets/hero-1536.webp" />
+    <meta property="og:image" content={socialImage} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
     <link rel="icon" type="image/png" href="/assets/kncci-logo.png" />
-    <link
-      rel="preload"
-      href="/fonts/Lato-Regular.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/fonts/Lato-Bold.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+    <link rel="preload" href="/fonts/Lato-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Lato-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body>
-    <a class="skip-link" href="#main">
-      Skip to content
-    </a>
+    <a class="skip-link" href="#main">Skip to content</a>
     <slot />
     <script>
       import '../scripts/site.ts';
