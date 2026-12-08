@@ -73,8 +73,8 @@ const termsLabels = [
       <div class="hero-content">
         <p class="eyebrow">KENYA PAVILION DUBAI · CONNECT • TRADE • GROW</p>
         <h1 id="hero-title">
-          Connecting Kenyan Businesses to
-          <br class="desktop-break" /> Dubai and Gulf Markets
+          Connecting Kenyan Businesses
+          <br class="desktop-break" /> to Dubai and Gulf Markets
         </h1>
         <img
           class="hero-kncci-logo"
@@ -377,6 +377,14 @@ const termsLabels = [
 </Layout>
 
 <style>
+  @media (min-width: 768px) {
+    .hero-backdrop::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 78% 73% at 0% 24%, #fff 38%, rgb(255 255 255 / 89%) 65%, transparent);
+    }
+  }
   .elevation-heading {font: clamp(1.8rem, 3vw, 2.65rem)/1.16 var(--display); margin: .6rem 0 1rem; letter-spacing: -.02em;}
   .elevation-grid {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px;}
   .elevation-grid--two {grid-template-columns: repeat(2,minmax(0,1fr));}
