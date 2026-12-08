@@ -1,0 +1,54 @@
+---
+import SitePage from '../components/SitePage.astro';
+import PageHero from '../components/PageHero.astro';
+import PhotoFeature from '../components/PhotoFeature.astro';
+import { media } from '../data/media';
+---
+<SitePage
+  title="How It Works | Kenya Pavilion Dubai Registration & Export Procedures"
+  description="Learn how to register with Kenya Pavilion Dubai, complete your business profile, verify membership, select export services and connect with international trade opportunities."
+  image={media.coordination}
+>
+  <PageHero eyebrow="HOW IT WORKS · REGISTRATION GUIDE" title="From Registration to International Business Opportunities" intro="Understand the process of joining Kenya Pavilion Dubai and accessing the applicable trade-support services." image={media.coordination} alt="Trade professionals coordinating an international shipment" primaryHref="/register/" primaryLabel="Create a Free Registration" secondaryHref="/membership/" secondaryLabel="Compare Membership" />
+  <section class="editorial-section editorial-container">
+    <div class="section-heading">
+      <p class="eyebrow">THE PAVILION PROCESS</p>
+      <h2>How does Kenya Pavilion Dubai work?</h2>
+      <p>From creating your profile to requesting services, the Pavilion provides a coordinated process for businesses exploring international trade.</p>
+    </div>
+    <ol class="numbered-steps numbered-steps--two">
+      <li><span>01</span><h3>Create your account</h3><p>Register your business through our online platform using the free Basic account or an eligible paid membership.</p></li>
+      <li><span>02</span><h3>Complete your business profile</h3><p>Provide your company registration details, products or services, business location, contact information and relevant business documents.</p></li>
+      <li><span>03</span><h3>Verification and approval</h3><p>Our team reviews the submitted information and verifies membership eligibility and relevant business details.</p></li>
+      <li><span>04</span><h3>Select your services</h3><p>Identify the services you require, including buyer introductions, warehousing, export logistics, trade protection and market-entry assistance.</p></li>
+      <li><span>05</span><h3>Connect with business opportunities</h3><p>Access relevant trade opportunities, potential buyers, commercial partners, B2B meetings and exhibitions, subject to availability and suitability.</p></li>
+      <li><span>06</span><h3>Execute and manage your transaction</h3><p>Obtain the required commercial, documentation, logistics and transaction support for your business.</p></li>
+    </ol>
+  </section>
+  <PhotoFeature eyebrow="REGISTRATION PROCEDURE" title="Start with the membership that fits your business" body="Register for a Basic Free membership or apply for Prime. KNCCI Gold members can request verification to activate eligible Prime benefits. The Pavilion team reviews applications and advises on eligibility, applicable fees and next steps." image={media.meeting} alt="Business people discussing membership and trade support" href="/membership/" label="Review membership options" reverse={true} />
+  <section class="editorial-section editorial-container registration-procedure">
+    <div class="section-heading">
+      <p class="eyebrow">ONLINE REGISTRATION</p>
+      <h2>How to register</h2>
+    </div>
+    <ol class="numbered-steps numbered-steps--two">
+      <li><span>01</span><h3>Select Basic Free or Prime membership</h3><p>Choose the membership option that suits your business.</p></li>
+      <li><span>02</span><h3>Complete business registration</h3><p>Enter your business and contact information through the appropriate online form.</p></li>
+      <li><span>03</span><h3>Upload company and identification documents</h3><p>Provide the relevant supporting documents requested for your application.</p></li>
+      <li><span>04</span><h3>Submit product and business information</h3><p>Describe your products or services, business location and target markets.</p></li>
+      <li><span>05</span><h3>Receive verification and approval</h3><p>The Pavilion team reviews your submission and advises on the outcome and next steps.</p></li>
+      <li><span>06</span><h3>Access the applicable membership benefits</h3><p>Once approved, receive guidance on the membership benefits that apply to your business.</p></li>
+      <li><span>07</span><h3>Request services or business introductions</h3><p>Submit export consultation or service quotation requests when you need support.</p></li>
+    </ol>
+    <p class="editorial-note">The current online forms submit applications and enquiries for review. Submitting a form does not automatically activate a membership or create login credentials. The Pavilion team will advise on verification and next steps.</p>
+  </section>
+  <section class="closing-banner closing-banner--compact">
+    <img src={media.produce} alt="Kenyan produce prepared for export" loading="lazy" />
+    <div class="closing-banner__copy">
+      <p class="eyebrow">TAKE THE NEXT STEP</p>
+      <h2>Start your international trade journey today.</h2>
+      <p>Register for free or request an export consultation to discuss your products, target market and shipment requirements.</p>
+      <div class="actions"><a class="button button--white" href="/register/">Register Free <span aria-hidden="true">→</span></a><a class="button button--outline" href="/export-consultation/">Request Consultation <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+</SitePage>
