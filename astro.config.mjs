@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 export default defineConfig({
+  site: 'https://kenyadubaipavilion.com',
   output: 'static',
   devToolbar: { enabled: false },
   trailingSlash: 'always',

@@ -1,0 +1,18 @@
+export const media = {
+  hero: "/assets/hero-1536.webp",
+  dubai: "https://images.pexels.com/photos/29343563/pexels-photo-29343563.jpeg?cs=srgb&dl=pexels-yousaf-abbasi-3719018-29343563.jpg&fm=jpg",
+  produce: "/assets/packing-800.webp",
+  packing: "/assets/packing-480.webp",
+  coordination: "/assets/coordination-900.webp",
+  flowers: "https://images.pexels.com/photos/4596846/pexels-photo-4596846.jpeg?cs=srgb&dl=pexels-maksgelatin-4596846.jpg&fm=jpg",
+  coffee: "https://images.pexels.com/photos/7125616/pexels-photo-7125616.jpeg?cs=srgb&dl=pexels-michael-burrows-7125616.jpg&fm=jpg",
+  port: "https://images.pexels.com/photos/28438301/pexels-photo-28438301.jpeg?cs=srgb&dl=pexels-simon-r-minshall-1673444001-28438301.jpg&fm=jpg",
+  meeting: "https://images.pexels.com/photos/4342498/pexels-photo-4342498.jpeg?cs=srgb&dl=pexels-edmond-dantes-4342498.jpg&fm=jpg",
+  coldStorage: "https://images.pexels.com/photos/5953713/pexels-photo-5953713.jpeg?cs=srgb&dl=pexels-shvetsa-5953713.jpg&fm=jpg",
+  textile: "https://images.pexels.com/photos/31321017/pexels-photo-31321017.jpeg?cs=srgb&dl=pexels-equalstock-31321017.jpg&fm=jpg",
+  warehouse: "https://images.pexels.com/photos/4487383/pexels-photo-4487383.jpeg?cs=srgb&dl=pexels-tiger-lily-4487383.jpg&fm=jpg",
+  livestock: "https://images.pexels.com/photos/33567120/pexels-photo-33567120.jpeg",
+  meatProcessing: "https://images.pexels.com/photos/7163987/pexels-photo-7163987.jpeg",
+  logo: "/assets/kncci-logo.png",
+  brochure: "/assets/kncci-dubai-chapter-profile.pdf",
+} as const;

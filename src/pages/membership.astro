@@ -1,0 +1,108 @@
+---
+import SitePage from '../components/SitePage.astro';
+import PageHero from '../components/PageHero.astro';
+import Button from '../components/Button.astro';
+import { media } from '../data/media';
+import copy from '../data/content.json';
+---
+<SitePage
+  title="Kenya Pavilion Dubai Membership | Free Basic & Prime"
+  description="Compare Kenya Pavilion Dubai Basic Free and Prime membership. Understand eligibility, KNCCI Gold verification, paid upgrades, service discounts and registration procedures."
+  image={media.meeting}
+>
+  <PageHero eyebrow="MEMBERSHIP · FREE AND PAID OPTIONS" title="Choose Your Membership. Start Trading Globally." intro="The Pavilion welcomes new exporters, SMEs, farmers, cooperatives and established businesses seeking international trade support." image={media.meeting} alt="International business professionals meeting and planning" primaryHref="/register/" primaryLabel="Register for Free" secondaryHref="/how-it-works/" secondaryLabel="Registration Procedures" />
+  <section class="editorial-section editorial-container">
+    <div class="section-heading">
+      <p class="eyebrow">MEMBERSHIP OPTIONS</p>
+      <h2>Choose the support your business needs</h2>
+      <p>Membership eligibility, fees, service availability and discount terms should be clearly understood before registration.</p>
+    </div>
+    <div class="membership-photo-panels membership-photo-panels--page">
+      <article class="membership-photo-panel membership-photo-panel--basic">
+        <img src={media.produce} alt="Kenyan produce prepared for export" loading="lazy" />
+        <div class="membership-photo-panel__copy">
+          <p class="eyebrow">FREE REGISTRATION</p>
+          <h3>Basic Membership</h3>
+          <p>Ideal for new exporters, SMEs, farmers, cooperatives and businesses exploring international trade.</p>
+          <strong>10% discount on eligible participating services</strong>
+          <ul>
+            <li>Business registration on the Pavilion.</li>
+            <li>Standard business listing and virtual showroom (virtual showroom capability is part of the platform roadmap).</li>
+            <li>Access to trade information and networking opportunities.</li>
+            <li>Access to buyer introductions and relevant opportunities.</li>
+            <li>Standard exporter support and guidance.</li>
+          </ul>
+          <Button href="/register/" label="Register for Free" variant="white" />
+        </div>
+      </article>
+      <article class="membership-photo-panel membership-photo-panel--prime">
+        <img src={media.meeting} alt="Business partners discussing international trade" loading="lazy" />
+        <div class="membership-photo-panel__copy">
+          <p class="eyebrow">ENHANCED SUPPORT</p>
+          <h3>Prime Membership</h3>
+          <p>For established exporters and businesses with regular international trade requirements.</p>
+          <strong>40% discount on eligible participating services</strong>
+          <ul>
+            <li>Enhanced buyer verification.</li>
+            <li>Featured business listing and product promotion.</li>
+            <li>Priority buyer introductions.</li>
+            <li>Enhanced contract supervision.</li>
+            <li>Priority warehousing and logistics coordination.</li>
+            <li>Enhanced payment-security support.</li>
+            <li>Dedicated account coordination.</li>
+          </ul>
+          <div class="actions">
+            <Button href="/activate-gold/" label="Activate Gold Benefits" variant="white" />
+            <Button href="/apply-prime/" label="Apply for Prime" variant="outline" />
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="editorial-note">KNCCI Gold verification and paid Prime upgrade conditions are separate processes. Prime membership fees and eligibility must be confirmed by the Pavilion team before payment. The 40% discount applies only to eligible participating services, not every Pavilion service or third-party charge.</p>
+  </section>
+  <section class="editorial-section editorial-container">
+    <div class="section-heading">
+      <p class="eyebrow">MEMBERSHIP COMPARISON</p>
+      <h2>Compare your exporter benefits</h2>
+    </div>
+    <div class="benefit-table-wrap">
+      <table class="benefit-table">
+        <thead><tr><th scope="col">Exporter benefit</th><th scope="col">Basic <span>Free registration</span></th><th scope="col">Prime <span>Enhanced exporter support</span></th></tr></thead>
+        <tbody>
+          {copy.benefits.map((b) => (
+            <>
+              {b.category && <tr class="benefit-category"><th colspan="3" scope="colgroup">{b.category}</th></tr>}
+              <tr><th scope="row">{b.benefit}</th><td>{b.basic}</td><td>{b.prime}</td></tr>
+            </>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="editorial-section editorial-container">
+    <div class="section-heading">
+      <p class="eyebrow">IMPORTANT MEMBERSHIP INFORMATION</p>
+      <h2>Understand the registration and approval process</h2>
+    </div>
+    <div class="membership-explain">
+      <figure><img src={media.coordination} alt="Business team reviewing membership and trade documents" loading="lazy" /></figure>
+      <div>
+        <h3>KNCCI Gold verification</h3>
+        <p>Verified KNCCI Gold members may request verification to activate eligible Prime benefits. Submit your Gold membership number and registered member details through the verification form.</p>
+        <a class="text-link" href="/activate-gold/">Request Gold verification <span aria-hidden="true">→</span></a>
+        <h3>Paid Prime upgrade</h3>
+        <p>Other businesses can apply for a paid upgrade subject to Pavilion terms. Ask the team to confirm the fee and eligibility before payment.</p>
+        <a class="text-link" href="/apply-prime/">Apply for Prime <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="closing-banner closing-banner--compact">
+    <img src={media.dubai} alt="Dubai skyline" loading="lazy" />
+    <div class="closing-banner__copy">
+      <p class="eyebrow">START YOUR JOURNEY</p>
+      <h2>Register free or explore enhanced Prime membership.</h2>
+      <p>Begin with a Basic registration or apply for the membership pathway that fits your business.</p>
+      <div class="actions"><Button href="/register/" label="Register Free" variant="white" /><Button href="/apply-prime/" label="Apply for Prime" variant="outline" /></div>
+    </div>
+  </section>
+</SitePage>

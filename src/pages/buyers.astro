@@ -1,0 +1,51 @@
+---
+import SitePage from '../components/SitePage.astro';
+import PageHero from '../components/PageHero.astro';
+import PhotoFeature from '../components/PhotoFeature.astro';
+import PhotoTile from '../components/PhotoTile.astro';
+import { media } from '../data/media';
+---
+<SitePage
+  title="Kenyan Suppliers in Dubai | Buy Products from Kenya | Kenya Pavilion Dubai"
+  description="Buy products from Kenya and connect with Kenyan suppliers in Dubai. Explore Kenyan wholesale suppliers, agricultural exporters, coffee, tea, fresh produce and manufactured products through Kenya Pavilion Dubai."
+  image={media.meeting}
+>
+  <PageHero eyebrow="FOR INTERNATIONAL BUYERS" title="Are You an International Buyer Looking for Kenyan Products?" intro="Kenya Pavilion Dubai connects international buyers with Kenyan producers, manufacturers, cooperatives and exporters." image={media.meeting} alt="International business professionals discussing product sourcing" primaryHref="/buyer-registration/" primaryLabel="Register as an International Buyer" secondaryHref="/contact/" secondaryLabel="Contact the Pavilion" />
+  <section class="editorial-section editorial-container">
+    <div class="section-heading">
+      <p class="eyebrow">SOURCE FROM KENYA</p>
+      <h2>Discover Kenyan suppliers and products</h2>
+      <p>Whether you are a supermarket, wholesaler, distributor, importer, hotel supplier or food-processing company, our platform helps you explore sourcing opportunities from Kenya.</p>
+    </div>
+    <div class="photo-mosaic photo-mosaic--buyers">
+      <PhotoTile image={media.produce} alt="Fresh Kenyan agricultural produce" eyebrow="FRESH PRODUCE" title="Agricultural products" body="Explore fruits, vegetables, horticultural products and other agricultural commodities." href="/export-opportunities/" />
+      <PhotoTile image={media.coffee} alt="Coffee beans being sorted" eyebrow="COFFEE & TEA" title="Coffee and tea" body="Explore speciality coffee, tea and agricultural commodities." href="/export-opportunities/" />
+      <PhotoTile image={media.textile} alt="Textile manufacturing" eyebrow="MANUFACTURED GOODS" title="Manufactured products" body="Explore textiles, leather, handicrafts and consumer goods." href="/export-opportunities/" />
+    </div>
+  </section>
+  <PhotoFeature eyebrow="BUYER BENEFITS" title="A coordinated route to Kenyan suppliers" body="International buyers can discover Kenyan suppliers and manufacturers, submit product sourcing requests, request quotations from relevant suppliers, explore verified business profiles, arrange B2B meetings and access coordinated shipping and logistics support." image={media.warehouse} alt="Warehouse staff preparing goods for distribution" reverse={true} />
+  <section class="editorial-section editorial-container buyer-benefits">
+    <div class="section-heading">
+      <p class="eyebrow">HOW BUYERS CAN ENGAGE</p>
+      <h2>Tell us what you are looking to source</h2>
+    </div>
+    <ol class="numbered-steps numbered-steps--two">
+      <li><span>01</span><h3>Discover Kenyan suppliers</h3><p>Explore Kenyan producers, manufacturers, cooperatives and exporters.</p></li>
+      <li><span>02</span><h3>Submit product sourcing requests</h3><p>Share your product requirements, specifications, quantity and destination market.</p></li>
+      <li><span>03</span><h3>Request quotations</h3><p>Request quotations from relevant suppliers and service providers.</p></li>
+      <li><span>04</span><h3>Explore business profiles</h3><p>Review relevant business information and request introductions where suitable.</p></li>
+      <li><span>05</span><h3>Arrange B2B meetings</h3><p>Discuss product requirements and potential commercial relationships.</p></li>
+      <li><span>06</span><h3>Coordinate shipping and logistics</h3><p>Access coordinated shipping, warehousing and delivery support where available.</p></li>
+    </ol>
+  </section>
+  <section class="buyer-registration-banner">
+    <img src={media.dubai} alt="Dubai skyline and international commercial district" loading="lazy" />
+    <div>
+      <p class="eyebrow">REGISTER AS AN INTERNATIONAL BUYER</p>
+      <h2>Tell us what you need. Let's explore sourcing opportunities from Kenya.</h2>
+      <p>Submit your buyer registration request with the products you are looking for, your estimated quantities and your destination market.</p>
+      <a class="button button--white" href="/buyer-registration/">Register as an International Buyer <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <p class="editorial-container editorial-note">Buyer registration submits an enquiry for review by the Pavilion team. It does not automatically create online login credentials or guarantee supplier availability, orders or transactions.</p>
+</SitePage>

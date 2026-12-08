@@ -1,0 +1,36 @@
+name: Website validation
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, feature/content-elevation]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Type and Astro checks
+        run: npm run check
+      - name: Contract tests
+        run: npm test
+      - name: Build static website
+        run: npm run build
+      - name: Prepare cPanel deployment package
+        run: npm run package:cpanel
+      - name: Upload cPanel deployment package
+        uses: actions/upload-artifact@v4
+        with:
+          name: kenya-pavilion-cpanel-package
+          path: cpanel/
+          if-no-files-found: error
+          retention-days: 7

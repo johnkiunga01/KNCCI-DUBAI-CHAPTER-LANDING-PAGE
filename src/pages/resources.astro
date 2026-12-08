@@ -1,0 +1,52 @@
+---
+import SitePage from '../components/SitePage.astro';
+import PageHero from '../components/PageHero.astro';
+import PhotoFeature from '../components/PhotoFeature.astro';
+import { media } from '../data/media';
+---
+<SitePage
+  title="Kenya Export Guides & Trade Opportunities | Kenya Pavilion Dubai"
+  description="Explore Kenya exports to UAE, export from Kenya to Dubai, Kenya SMEs export markets, Kenya Pavilion membership, international buyer sourcing, export logistics and GCC market-entry resources."
+  image={media.coffee}
+>
+  <PageHero eyebrow="NEWS, OPPORTUNITIES & RESOURCES" title="Trade Knowledge for Businesses Looking Beyond Kenya" intro="Explore practical topics that help Kenyan businesses understand export markets, buyer relationships, logistics and trade support." image={media.coffee} alt="Coffee beans being sorted by hand" primaryHref="/export-opportunities/" primaryLabel="Explore Export Opportunities" secondaryHref="/register/" secondaryLabel="Join the Pavilion" />
+  <section class="editorial-section editorial-container">
+    <div class="section-heading">
+      <p class="eyebrow">TRADE GUIDES</p>
+      <h2>Explore export and market-entry topics</h2>
+      <p>These are the priority subjects for the Pavilion's trade resource centre. Select a topic to explore the relevant Pavilion information.</p>
+    </div>
+    <div class="resource-list">
+      <a href="/export-opportunities/"><img src={media.port} alt="International shipping port" loading="lazy" /><span><small>EXPORT MARKETS</small><strong>How to Export Products from Kenya to Dubai</strong><em>Export from Kenya to Dubai</em></span><b>→</b></a>
+      <a href="/export-opportunities/"><img src={media.dubai} alt="Dubai skyline" loading="lazy" /><span><small>UAE MARKET ENTRY</small><strong>A Complete Guide to Exporting to the UAE</strong><em>Kenya exports to UAE</em></span><b>→</b></a>
+      <a href="/buyers/"><img src={media.meeting} alt="International business meeting" loading="lazy" /><span><small>BUYER ACQUISITION</small><strong>How to Find International Buyers for Kenyan Products</strong><em>Find international buyers in Kenya</em></span><b>→</b></a>
+      <a href="/export-opportunities/"><img src={media.produce} alt="Kenyan fresh produce for export" loading="lazy" /><span><small>AGRICULTURE</small><strong>How to Export Avocados from Kenya to Dubai</strong><em>Avocado exports to Dubai</em></span><b>→</b></a>
+      <a href="/export-opportunities/"><img src={media.flowers} alt="Horticultural products in a greenhouse" loading="lazy" /><span><small>EXPORT COMPLIANCE</small><strong>Export Requirements for Kenyan Agricultural Products</strong><em>Kenya agricultural export requirements</em></span><b>→</b></a>
+      <a href="/trade-protection/"><img src={media.coordination} alt="Commercial documents and transaction coordination" loading="lazy" /><span><small>DUE DILIGENCE</small><strong>How to Verify Buyers in Dubai</strong><em>Dubai buyer verification</em></span><b>→</b></a>
+      <a href="/trade-protection/"><img src={media.meeting} alt="Business partners discussing terms" loading="lazy" /><span><small>TRADE PROTECTION</small><strong>Understanding Export Payment Risks</strong><em>Export payment protection</em></span><b>→</b></a>
+      <a href="/services/"><img src={media.coldStorage} alt="Cold storage facility" loading="lazy" /><span><small>LOGISTICS</small><strong>Cold Storage and Warehousing in Dubai</strong><em>Dubai export warehousing</em></span><b>→</b></a>
+      <a href="/export-opportunities/"><img src={media.textile} alt="Textile manufacturing" loading="lazy" /><span><small>SME MARKET ACCESS</small><strong>How Kenyan SMEs Can Access Gulf Markets</strong><em>Kenya SMEs export markets</em></span><b>→</b></a>
+      <a href="/membership/"><img src={media.produce} alt="Kenyan export products" loading="lazy" /><span><small>MEMBERSHIP</small><strong>Kenya Pavilion Dubai Membership Explained</strong><em>Kenya Pavilion membership</em></span><b>→</b></a>
+    </div>
+  </section>
+  <PhotoFeature eyebrow="MARKET INFORMATION" title="Stay connected to trade opportunities" body="Explore market information, B2B meetings, trade missions, exhibitions and commercial matchmaking opportunities, subject to availability and suitability." image={media.dubai} alt="Dubai commercial skyline" reverse={true} href="/contact/" label="Contact the Pavilion team" />
+  <section class="editorial-section editorial-container image-credits">
+    <div class="section-heading">
+      <p class="eyebrow">PHOTOGRAPHY</p>
+      <h2>Image credits</h2>
+      <p>Selected illustrative photographs are used under the Pexels free-to-use licence. Existing Pavilion photographs and the KNCCI logo are retained from the current website.</p>
+    </div>
+    <ul>
+      <li>Dubai skyline — Yousaf Abbasi, Pexels.</li>
+      <li>Greenhouse flowers — Maksim Goncharenok, Pexels.</li>
+      <li>Coffee sorting — Michael Burrows, Pexels.</li>
+      <li>Container terminal — Simon R. Minshall, Pexels.</li>
+      <li>Business meeting — Edmond Dantès, Pexels.</li>
+      <li>Cold storage — Anna Shvets, Pexels.</li>
+      <li>Textile production — EqualStock IN, Pexels.</li>
+      <li>Warehouse operations — Tiger Lily, Pexels.</li>
+      <li>Kenyan cattle and livestock — Japhet Kweba, Pexels.</li>
+    </ul>
+    <p class="editorial-note">Illustrative stock photography is not a representation of a specific Kenyan supplier, Pavilion member or partner facility unless expressly identified.</p>
+  </section>
+</SitePage>

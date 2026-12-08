@@ -10,8 +10,10 @@ test('All exact authoritative copy and qualification paragraphs preserved', () =
   assert.equal(content.benefits.length, 19);
   assert.equal(content.terms.length, 3);
 });
-test('Five distinct form contracts with required contacts', () => {
-  assert.equal(new Set(forms.map((f) => f.route)).size, 5);
+test('Six distinct form contracts with required contacts', () => {
+  assert.equal(new Set(forms.map((f) => f.route)).size, 6);
+  assert.equal(forms.find((f) => f.requestType === 'buyer')?.route, '/buyer-registration');
+  assert.ok(forms.find((f) => f.requestType === 'buyer')?.fields.some((v) => v.key === 'productsRequired'));
   assert.deepEqual(forms, JSON.parse(read('server/forms.json')));
   for (const f of forms)
     for (const key of ['contactName', 'company', 'email', 'telephone'])
