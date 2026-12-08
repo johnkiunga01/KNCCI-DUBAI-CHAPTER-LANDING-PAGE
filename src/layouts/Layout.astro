@@ -2,9 +2,10 @@
 import '../styles/global.css';
 import '../styles/icons.css';
 const {
-  title = 'Kenya Pavilion — Your Gateway to UAE and Gulf Markets',
-  description = 'Practical exporter support, buyer connections, storage, clearance and delivery for Kenyan businesses entering UAE and Gulf markets.',
+  title = 'Kenya Pavilion Dubai | Kenya Exports to UAE & GCC Markets',
+  description = 'Connect with international buyers and access export logistics, market guidance and trade support in the UAE and GCC. Register free or apply for Prime.',
 } = Astro.props;
+const canonical = new URL(Astro.url.pathname, 'https://kenyadubaipavilion.com');
 ---
 
 <!doctype html>
@@ -15,6 +16,14 @@ const {
     <meta name="description" content={description} />
     <meta name="theme-color" content="#00643E" />
     <title>{title}</title>
+    <link rel="canonical" href={canonical.href} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kenya Pavilion Dubai" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content="https://kenyadubaipavilion.com/assets/hero-1536.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" href="/assets/kncci-logo.png" />
     <link
       rel="preload"
