@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Icon from '../components/Icon.astro';
 import forms from '../data/forms.json';
 import { services, formDescriptions } from '../data/options';
+import { media } from '../data/media';
 export function getStaticPaths() {
   return forms.map((form) => ({
     params: { form: form.route.slice(1) },
@@ -19,9 +20,13 @@ const autocomplete: Record<string, string> = {
 };
 ---
 
-<Layout title={`${form.title} — Kenya Pavilion`}>
+<Layout title={form.title + " — Kenya Pavilion Dubai"} description={formDescriptions[form.requestType]} image={form.requestType === "buyer" ? media.meeting : media.coordination}>
   <Header simple />
   <main id="main" class="form-page container">
+    <div class="form-page-photo">
+      <img src={form.requestType === "buyer" ? media.meeting : media.coordination} alt={form.requestType === "buyer" ? "International buyers discussing product sourcing" : "Trade professionals coordinating export documentation and logistics"} loading="lazy" />
+      <div><p class="eyebrow">KENYA PAVILION DUBAI</p><h2>Connect your business to new opportunities.</h2></div>
+    </div>
     <div class="form-shell">
       <div class="form-heading">
         <p class="eyebrow">
@@ -192,7 +197,7 @@ const autocomplete: Record<string, string> = {
           />
         </div>
         <p class="form-note">
-          Your request will be reviewed by the Kenya Pavilion team.
+          Your request will be reviewed by the Kenya Pavilion team. Submitting a form does not automatically activate a membership or create online login credentials.
         </p>
         <div id="delivery-error" class="error-summary" role="alert" hidden>
           <h2>We couldn’t submit your request</h2>
