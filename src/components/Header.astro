@@ -2,10 +2,10 @@
 import Icon from './Icon.astro';
 const { simple = false } = Astro.props;
 ---
-
 <header class="site-header container">
-  <a class="brand brand--wordmark" href="/" aria-label="Kenya Pavilion home">
+  <a class="brand brand--wordmark" href="/" aria-label="Kenya Pavilion Dubai home">
     <span>KENYA PAVILION</span>
+    <small>DUBAI · UNITED ARAB EMIRATES</small>
   </a>
   {simple ? (
     <a class="back-link" href="/" aria-label="Back to pavilion">
@@ -15,71 +15,39 @@ const { simple = false } = Astro.props;
   ) : (
     <>
       <nav class="desktop-nav" aria-label="Main navigation">
-        <a href="/#about">About</a>
-        <a href="/#services">Services</a>
-        <a href="/#how-it-works">How it works</a>
-        <a href="/#membership">Membership</a>
-        <a href="/#buyers">Buyers</a>
-        <a
-          class="profile-link"
-          href="/assets/kncci-dubai-chapter-profile.pdf"
-          download="Kenya-Pavilion-Profile.pdf"
-        >
-          Profile <Icon name="download-simple" />
-        </a>
+        <a href="/about/">About</a>
+        <a href="/export-opportunities/">Export Markets</a>
+        <a href="/services/">Services</a>
+        <a href="/membership/">Membership</a>
+        <a href="/buyers/">Buyers</a>
+        <a href="/resources/">Resources</a>
+        <a class="nav-register" href="/register/">Register Free <Icon name="arrow-up-right" /></a>
       </nav>
-      <button
-        class="menu-toggle"
-        type="button"
-        aria-label="Open navigation"
-        aria-controls="mobile-menu"
-        aria-expanded="false"
-      >
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="mobile-menu" aria-expanded="false">
         <Icon name="list" />
       </button>
-      <dialog
-        id="mobile-menu"
-        class="mobile-menu"
-        aria-label="Pavilion navigation"
-      >
+      <dialog id="mobile-menu" class="mobile-menu" aria-label="Pavilion navigation">
         <div class="menu-heading">
           <a class="brand brand--wordmark" href="/" aria-label="Kenya Pavilion home">
-            <span>KENYA PAVILION</span>
+            <span>KENYA PAVILION</span><small>DUBAI · UAE</small>
           </a>
-          <button
-            type="button"
-            class="menu-close"
-            aria-label="Close navigation"
-          >
-            <Icon name="x" />
-          </button>
+          <button type="button" class="menu-close" aria-label="Close navigation"><Icon name="x" /></button>
         </div>
         <nav aria-label="Mobile navigation">
-          <a href="/#about">About <Icon name="arrow-up-right" /></a>
-          <a href="/#services">Services <Icon name="arrow-up-right" /></a>
-          <a href="/#opportunities">Opportunities <Icon name="arrow-up-right" /></a>
-          <a href="/#how-it-works">How it works <Icon name="arrow-up-right" /></a>
-          <a href="/#membership">
-            Membership <Icon name="arrow-up-right" />
-          </a>
-          <a href="/#buyers">International buyers <Icon name="arrow-up-right" /></a>
-          <a href="/#faq">FAQs <Icon name="arrow-up-right" /></a>
-          <a
-            class="button button--primary"
-            href="/assets/kncci-dubai-chapter-profile.pdf"
-            download="Kenya-Pavilion-Profile.pdf"
-          >
-            Download Pavilion Profile <Icon name="download-simple" />
-          </a>
+          <a href="/about/">About the Pavilion <Icon name="arrow-up-right" /></a>
+          <a href="/export-opportunities/">Export Opportunities <Icon name="arrow-up-right" /></a>
+          <a href="/services/">Trade Services <Icon name="arrow-up-right" /></a>
+          <a href="/trade-protection/">Trade Protection <Icon name="arrow-up-right" /></a>
+          <a href="/membership/">Membership <Icon name="arrow-up-right" /></a>
+          <a href="/how-it-works/">How It Works <Icon name="arrow-up-right" /></a>
+          <a href="/buyers/">International Buyers <Icon name="arrow-up-right" /></a>
+          <a href="/resources/">News & Resources <Icon name="arrow-up-right" /></a>
+          <a href="/faq/">FAQs <Icon name="arrow-up-right" /></a>
+          <a href="/contact/">Contact <Icon name="arrow-up-right" /></a>
+          <a class="button button--primary" href="/register/">Register Free <Icon name="arrow-up-right" /></a>
+          <a class="profile-download" href="/assets/kncci-dubai-chapter-profile.pdf" download="Kenya-Pavilion-Profile.pdf">Download Pavilion Profile <Icon name="download-simple" /></a>
         </nav>
       </dialog>
     </>
   )}
 </header>
-
-<style>
-  .desktop-nav {gap: clamp(12px, 2vw, 28px);}
-  .desktop-nav > a {white-space: nowrap;}
-  .profile-link {padding-inline: 14px;}
-  .mobile-menu {max-height: 100dvh; overflow-y: auto;}
-</style>
