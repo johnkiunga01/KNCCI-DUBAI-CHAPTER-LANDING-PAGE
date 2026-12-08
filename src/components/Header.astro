@@ -15,15 +15,17 @@ const { simple = false } = Astro.props;
   ) : (
     <>
       <nav class="desktop-nav" aria-label="Main navigation">
-        <a href="/#benefits">Benefits</a>
+        <a href="/#about">About</a>
+        <a href="/#services">Services</a>
+        <a href="/#how-it-works">How it works</a>
         <a href="/#membership">Membership</a>
-        <a href="/#export-support">Export Support</a>
+        <a href="/#buyers">Buyers</a>
         <a
           class="profile-link"
           href="/assets/kncci-dubai-chapter-profile.pdf"
           download="Kenya-Pavilion-Profile.pdf"
         >
-          Download Pavilion Profile <Icon name="download-simple" />
+          Profile <Icon name="download-simple" />
         </a>
       </nav>
       <button
@@ -53,15 +55,15 @@ const { simple = false } = Astro.props;
           </button>
         </div>
         <nav aria-label="Mobile navigation">
-          <a href="/#benefits">
-            Benefits <Icon name="arrow-up-right" />
-          </a>
+          <a href="/#about">About <Icon name="arrow-up-right" /></a>
+          <a href="/#services">Services <Icon name="arrow-up-right" /></a>
+          <a href="/#opportunities">Opportunities <Icon name="arrow-up-right" /></a>
+          <a href="/#how-it-works">How it works <Icon name="arrow-up-right" /></a>
           <a href="/#membership">
             Membership <Icon name="arrow-up-right" />
           </a>
-          <a href="/#export-support">
-            Export Support <Icon name="arrow-up-right" />
-          </a>
+          <a href="/#buyers">International buyers <Icon name="arrow-up-right" /></a>
+          <a href="/#faq">FAQs <Icon name="arrow-up-right" /></a>
           <a
             class="button button--primary"
             href="/assets/kncci-dubai-chapter-profile.pdf"
@@ -74,3 +76,10 @@ const { simple = false } = Astro.props;
     </>
   )}
 </header>
+
+<style>
+  .desktop-nav {gap: clamp(12px, 2vw, 28px);}
+  .desktop-nav > a {white-space: nowrap;}
+  .profile-link {padding-inline: 14px;}
+  .mobile-menu {max-height: 100dvh; overflow-y: auto;}
+</style>
