@@ -1,12 +1,11 @@
 ---
 import Icon from './Icon.astro';
+import PavilionBrand from './PavilionBrand.astro';
 const { simple = false } = Astro.props;
 ---
 
 <header class="site-header container">
-  <a class="brand brand--wordmark" href="/" aria-label="Kenya Pavilion home">
-    <span>KENYA PAVILION</span>
-  </a>
+  <PavilionBrand />
   {simple ? (
     <a class="back-link" href="/" aria-label="Back to pavilion">
       <Icon name="arrow-left" />
@@ -20,6 +19,7 @@ const { simple = false } = Astro.props;
         <a href="/#how-it-works">How it works</a>
         <a href="/#membership">Membership</a>
         <a href="/#buyers">Buyers</a>
+        <a class="nav-register" href="/register/">Register Free</a>
         <a
           class="profile-link"
           href="/assets/kncci-dubai-chapter-profile.pdf"
@@ -43,9 +43,7 @@ const { simple = false } = Astro.props;
         aria-label="Pavilion navigation"
       >
         <div class="menu-heading">
-          <a class="brand brand--wordmark" href="/" aria-label="Kenya Pavilion home">
-            <span>KENYA PAVILION</span>
-          </a>
+          <PavilionBrand />
           <button
             type="button"
             class="menu-close"

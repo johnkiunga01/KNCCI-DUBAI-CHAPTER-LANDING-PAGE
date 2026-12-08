@@ -59,31 +59,22 @@ const termsLabels = [
         <source
           type="image/webp"
           srcset="/assets/hero-960.webp 960w, /assets/hero-1536.webp 1536w"
-          sizes="100vw"
+          sizes="(max-width: 760px) 100vw, 54vw"
         />
         <img
           src="/assets/hero-1536.webp"
           width="1536"
           height="1024"
-          alt=""
+          alt="Kenyan produce at an air cargo terminal with the Dubai skyline beyond"
           fetchpriority="high"
           decoding="async"
         />
       </picture>
       <div class="hero-content">
-        <p class="eyebrow">KENYA PAVILION DUBAI · CONNECT • TRADE • GROW</p>
+        <p class="eyebrow">KENYA–UAE TRADE SUPPORT</p>
         <h1 id="hero-title">
-          Connecting Kenyan Businesses
-          <br class="desktop-break" /> to Dubai and Gulf Markets
+          Connecting Kenyan businesses to <em>Dubai and Gulf markets</em>
         </h1>
-        <img
-          class="hero-kncci-logo"
-          src="/assets/kncci-logo.png"
-          width="275"
-          height="135"
-          alt="Kenya National Chamber of Commerce and Industry (KNCCI)"
-          decoding="async"
-        />
         <p class="hero-tagline">{copy.tagline}</p>
         <div class="actions">
           <Button href="/register/" label="Register Free" />
@@ -123,9 +114,8 @@ const termsLabels = [
       <p class="eyebrow">MARKET ACCESS • TRADE SUPPORT • LOGISTICS</p>
       <h2 id="services-title" class="section-title">How we help your business grow</h2>
       <div class="elevation-grid">
-        {services.map(([name, description], i) => (
+        {services.map(([name, description]) => (
           <article class="elevation-card">
-            <span class="elevation-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             <h3>{name}</h3><p>{description}</p>
           </article>
         ))}
@@ -377,14 +367,6 @@ const termsLabels = [
 </Layout>
 
 <style>
-  @media (min-width: 768px) {
-    .hero-backdrop::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 78% 73% at 0% 24%, #fff 38%, rgb(255 255 255 / 89%) 65%, transparent);
-    }
-  }
   .elevation-heading {font: clamp(1.8rem, 3vw, 2.65rem)/1.16 var(--display); margin: .6rem 0 1rem; letter-spacing: -.02em;}
   .elevation-grid {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px;}
   .elevation-grid--two {grid-template-columns: repeat(2,minmax(0,1fr));}
