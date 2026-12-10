@@ -17,8 +17,7 @@ const activePage = (path: string) => Astro.url.pathname === path ? 'page' : unde
   <div class="site-header__inner">
   <div class="brand-lockup">
     <a class="brand" href="/" aria-label="Kenya Pavilion Dubai home">
-      <span class="brand__name">Kenya Pavilion</span>
-      <span class="brand__place">Dubai · UAE</span>
+      <img class="brand__logo" src="/assets/kenya-dubai-pavilion-logo.svg" width="1880" height="534" alt="Kenya Dubai Pavilion — Connect, Trade, Grow" />
     </a>
     <a class="brand-partner" href="/about/#institutional-support" aria-label="Facilitated through the Kenya National Chamber of Commerce and Industry">
       <img src={media.logo} width="275" height="135" alt="KNCCI" />
@@ -50,7 +49,7 @@ const activePage = (path: string) => Astro.url.pathname === path ? 'page' : unde
         <div class="menu-heading">
           <div class="brand-lockup">
             <a class="brand" href="/" aria-label="Kenya Pavilion home">
-              <span class="brand__name">Kenya Pavilion</span><span class="brand__place">Dubai · UAE</span>
+              <img class="brand__logo" src="/assets/kenya-dubai-pavilion-logo.svg" width="1880" height="534" alt="Kenya Dubai Pavilion — Connect, Trade, Grow" />
             </a>
             <span class="brand-partner"><img src={media.logo} width="275" height="135" alt="KNCCI" /></span>
           </div>

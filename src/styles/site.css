@@ -125,7 +125,7 @@ section[id], [id] { scroll-margin-top: var(--s-8); }
 .mobile-menu nav > .button { margin: var(--s-5) var(--gutter) 0; }
 .mobile-menu .profile-download { border-bottom: 0 !important; color: var(--primary) !important; gap: var(--s-2); }
 
-@media (min-width: 1280px) {
+@media (min-width: 1360px) {
   .desktop-nav { display: flex; }
   .nav-register { display: flex; }
   .menu-toggle { display: none; }
@@ -437,4 +437,24 @@ fieldset.request-fields { margin-top: var(--s-7); }
   .hero--dark { background: none; color: var(--ink); }
   .section { padding-block: var(--s-6); }
   h2, h3 { break-after: avoid; }
+}
+
+/* Approved Pavilion vector identity: preserve the separate KNCCI affiliation. */
+.site-header__inner { height: 64px; }
+.brand { flex-direction: row; align-items: center; flex-shrink: 0; }
+.brand__logo { display: block; width: 176px; height: 50px; object-fit: contain; }
+.brand-lockup { padding-right: 16px; }
+.menu-heading, .menu-heading .brand-lockup { height: 64px; }
+.menu-toggle, .menu-close { align-self: center; flex-shrink: 0; }
+.footer-brand .footer-pavilion-logo { width: 220px; max-width: 100%; height: auto; padding: 12px; margin-bottom: 12px; }
+@media (max-width: 671px) {
+  .site-header__inner, .menu-heading, .menu-heading .brand-lockup { height: 56px; }
+  .brand__logo { width: 140px; height: 40px; }
+  .brand-lockup { padding-right: 8px; }
+  .brand-partner { margin-left: 8px; padding-left: 8px; }
+  .brand-partner img { width: 48px; height: auto; }
+  .back-link { padding-inline: 8px; }
+}
+@media (max-width: 400px) {
+  .back-link span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
 }

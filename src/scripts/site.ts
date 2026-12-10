@@ -48,7 +48,7 @@ if (menu && toggle) {
     toggle.focus();
   });
   window
-    .matchMedia('(min-width: 1280px)')
+    .matchMedia('(min-width: 1360px)')
     .addEventListener('change', (event) => {
       if (event.matches && menu.open) close();
     });
