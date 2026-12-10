@@ -1,14 +1,18 @@
 ---
+import Icon from './Icon.astro';
 const { id, eyebrow, title, body, image, alt, href, label, reverse = false, imagePosition = 'center' } = Astro.props;
 ---
-<section id={id} class:list={['photo-feature', reverse && 'photo-feature--reverse']}>
-  <figure class="photo-feature__image">
-    <img src={image} alt={alt} loading="lazy" style={'object-position:' + imagePosition} />
-  </figure>
-  <div class="photo-feature__copy">
+<div id={id} class:list={['feature', reverse && 'feature--reverse', !image && 'feature--text']}>
+  {image && (
+    <figure class="feature__image">
+      <img src={image} alt={alt} loading="lazy" decoding="async" style={'object-position:' + imagePosition} />
+    </figure>
+  )}
+  <div class="feature__copy">
     {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     <h2>{title}</h2>
     <p>{body}</p>
-    {href && <a class="text-link" href={href}>{label || 'Learn more'} <span aria-hidden="true">→</span></a>}
+    <slot />
+    {href && <a class="text-link" href={href}>{label || 'Learn more'} <Icon name="arrow-right" /></a>}
   </div>
-</section>
+</div>

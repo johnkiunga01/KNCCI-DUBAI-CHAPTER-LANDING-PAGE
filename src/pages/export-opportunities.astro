@@ -3,50 +3,61 @@ import SitePage from '../components/SitePage.astro';
 import PageHero from '../components/PageHero.astro';
 import PhotoFeature from '../components/PhotoFeature.astro';
 import PhotoTile from '../components/PhotoTile.astro';
-import { media } from '../data/media';
+import CtaBand from '../components/CtaBand.astro';
+import Button from '../components/Button.astro';
+import { photos } from '../data/media';
 ---
 <SitePage
   title="Kenya Exporters to UAE | Export from Kenya to Dubai & GCC | Kenya Pavilion Dubai"
   description="Explore Kenyan products in Dubai and export opportunities for Kenya exporters to UAE, Kenya UAE trade, Kenyan suppliers and GCC markets across fresh produce, coffee, tea, flowers, livestock, manufacturing and agricultural commodities."
-  image={media.produce}
+  image={photos.avocados.src}
 >
-  <PageHero eyebrow="EXPORT OPPORTUNITIES · KENYA TO THE WORLD" title="Taking Made in Kenya Products to International Markets" intro="Explore opportunities for Kenyan products and businesses across the UAE, the Gulf Cooperation Council (GCC) and other international trading destinations." image={media.produce} alt="Kenyan fresh produce being packed for export" primaryHref="/export-consultation/" primaryLabel="Request an Export Consultation" secondaryHref="/buyers/" secondaryLabel="For International Buyers" />
-  <section id="export-sectors" class="editorial-section editorial-container">
-    <div class="section-heading">
-      <p class="eyebrow">KENYAN PRODUCTS</p>
-      <h2>Explore Kenya's export sectors</h2>
-      <p>Kenya's producers, manufacturers, farmers and cooperatives can explore opportunities to supply international markets with quality products.</p>
-    </div>
-    <div class="photo-mosaic photo-mosaic--sectors">
-      <PhotoTile image={media.produce} alt="Fresh Kenyan avocados and agricultural produce prepared for export" eyebrow="01 · AGRICULTURE" title="Fresh fruits and vegetables" body="Avocados, mangoes, pineapples, vegetables and fresh produce." href="/export-consultation/" />
-      <PhotoTile image={media.coffee} alt="Farmers sorting coffee beans" eyebrow="02 · COFFEE & TEA" title="Coffee and tea" body="Speciality coffee, tea and agricultural commodities." href="/export-consultation/" />
-      <PhotoTile image={media.livestock} alt="Cattle grazing in a Kenyan farm landscape" eyebrow="03 · LIVESTOCK" title="Meat and livestock products" body="Beef, goat meat, lamb and other approved products." href="/export-consultation/" />
-      <PhotoTile image={media.flowers} alt="Flowers growing in a greenhouse" eyebrow="04 · HORTICULTURE" title="Flowers and horticulture" body="Cut flowers and horticultural products." href="/export-consultation/" />
-      <PhotoTile image={media.textile} alt="Textile worker operating a sewing machine" eyebrow="05 · MANUFACTURING" title="Manufactured products" body="Textiles, leather, handicrafts and consumer goods." href="/export-consultation/" />
-      <PhotoTile image={media.warehouse} alt="Warehouse team managing packaged commodities" eyebrow="06 · COMMODITIES" title="Agricultural commodities" body="Sesame seeds, nuts, grains and other commodities." href="/export-consultation/" />
-    </div>
-    <p class="editorial-note">Product eligibility, market requirements, permits and commercial opportunities vary by destination. Meat, livestock and other regulated products are subject to applicable destination-market approvals.</p>
-  </section>
-  <PhotoFeature eyebrow="WHY DUBAI? WHY THE GCC?" title="A strategic trading, logistics and distribution hub" body="Dubai is strategically positioned as an international trading, logistics and distribution hub connecting Africa, Asia, Europe and the Middle East. Through Kenya Pavilion Dubai, businesses can explore opportunities to access:" image={media.dubai} alt="Dubai's skyline and commercial district" />
-  <section id="export-markets" class="editorial-section editorial-container market-section">
-    <div class="section-heading">
-      <p class="eyebrow">TARGET MARKETS</p>
-      <h2>Explore opportunities across the UAE and wider GCC</h2>
-    </div>
-    <div class="market-photo-row">
-      <figure><img src={media.dubai} alt="Dubai skyline in the United Arab Emirates" loading="lazy" /><figcaption><strong>United Arab Emirates</strong><span>Primary market</span></figcaption></figure>
-      <figure><img src={media.port} alt="International shipping and port operations" loading="lazy" /><figcaption><strong>Wider GCC markets</strong><span>Saudi Arabia · Qatar · Oman · Bahrain · Kuwait</span></figcaption></figure>
-      <figure><img src={media.meeting} alt="International business partners meeting" loading="lazy" /><figcaption><strong>Other international markets</strong><span>Connections with buyers and trading partners in additional global destinations</span></figcaption></figure>
-    </div>
-    <p class="editorial-note">The Pavilion's objective is to help Kenyan businesses move beyond traditional markets and establish sustainable international commercial relationships.</p>
-  </section>
-  <section class="closing-banner closing-banner--compact">
-    <img src={media.port} alt="International shipping containers" loading="lazy" />
-    <div class="closing-banner__copy">
-      <p class="eyebrow">LIST YOUR PRODUCTS</p>
-      <h2>List Your Products on Kenya Pavilion Dubai.</h2>
-      <p>Connect your business with export support, market information and potential international buyers.</p>
-      <div class="actions"><a class="button button--white" href="/register/">Register Free <span aria-hidden="true">→</span></a><a class="button button--outline" href="/export-consultation/">Request a Consultation <span aria-hidden="true">→</span></a></div>
+  <PageHero eyebrow="Export opportunities · Kenya to the world" title="Taking Made in Kenya Products to International Markets" intro="Explore opportunities for Kenyan products and businesses across the UAE, the Gulf Cooperation Council (GCC) and other international trading destinations." image={photos.avocados.src} alt="Green avocados piled up for sale at a fresh-produce market" primaryHref="/export-consultation/" primaryLabel="Request an Export Consultation" secondaryHref="/buyers/" secondaryLabel="For International Buyers" priority={true} />
+
+  <section id="export-sectors" class="section">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="eyebrow">Kenyan products</p>
+        <h2>Explore Kenya's export sectors</h2>
+        <p>Kenya's producers, manufacturers, farmers and cooperatives can explore opportunities to supply international markets with quality products.</p>
+      </div>
+      <div class="cards cards--3">
+        <PhotoTile image={photos.mangoes.src} alt="Ripe mangoes stacked at an outdoor market" eyebrow="01 · Agriculture" title="Fresh fruits and vegetables" body="Avocados, mangoes, pineapples, vegetables and fresh produce." href="/export-consultation/" />
+        <PhotoTile image={photos.teaPickers.src} alt="Tea pickers at work across a green tea plantation" eyebrow="02 · Coffee & tea" title="Coffee and tea" body="Speciality coffee, tea and agricultural commodities." href="/export-consultation/" />
+        <PhotoTile image={photos.livestock.src} alt="Cattle grazing in a Kenyan farm landscape" eyebrow="03 · Livestock" title="Meat and livestock products" body="Beef, goat meat, lamb and other approved products." href="/export-consultation/" />
+        <PhotoTile image={photos.flowers.src} alt="Flowers growing in a commercial greenhouse" eyebrow="04 · Horticulture" title="Flowers and horticulture" body="Cut flowers and horticultural products." href="/export-consultation/" />
+        <PhotoTile image={photos.leather.src} alt="Handmade leather goods on an artisan's workbench" eyebrow="05 · Manufacturing" title="Manufactured products" body="Textiles, leather, handicrafts and consumer goods." href="/export-consultation/" />
+        <PhotoTile image={photos.macadamia.src} alt="Whole and cracked macadamia nuts" eyebrow="06 · Commodities" title="Agricultural commodities" body="Sesame seeds, nuts, grains and other commodities." href="/export-consultation/" />
+      </div>
+      <p class="note">Product eligibility, market requirements, permits and commercial opportunities vary by destination. Meat, livestock and other regulated products are subject to applicable destination-market approvals.</p>
     </div>
   </section>
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <PhotoFeature eyebrow="Why Dubai? Why the GCC?" title="A strategic trading, logistics and distribution hub" body="Dubai is strategically positioned as an international trading, logistics and distribution hub connecting Africa, Asia, Europe and the Middle East. Through Kenya Pavilion Dubai, businesses can explore opportunities to access:" image={photos.dubaiMarina.src} alt="Dubai Marina's towers reflected in the water" reverse={true}>
+        <ul class="tick-list"><li>United Arab Emirates</li><li>Saudi Arabia, Qatar, Oman, Bahrain and Kuwait</li><li>Other international markets</li></ul>
+      </PhotoFeature>
+    </div>
+  </section>
+
+  <section id="export-markets" class="section">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="eyebrow">Target markets</p>
+        <h2>Explore opportunities across the UAE and wider GCC</h2>
+      </div>
+      <div class="cards cards--3">
+        <PhotoTile image={photos.abuDhabi.src} alt="The Abu Dhabi skyline across calm Gulf water" eyebrow="Primary market" title="United Arab Emirates" />
+        <PhotoTile image={photos.riyadh.src} alt="Riyadh's skyline in Saudi Arabia" eyebrow="Wider GCC markets" title="Saudi Arabia · Qatar · Oman · Bahrain · Kuwait" />
+        <PhotoTile image={photos.portAerial.src} alt="A container ship berthed at a busy port, seen from above" eyebrow="Other international markets" title="Connections with buyers and trading partners in additional global destinations" />
+      </div>
+      <p class="note">The Pavilion's objective is to help Kenyan businesses move beyond traditional markets and establish sustainable international commercial relationships.</p>
+    </div>
+  </section>
+
+  <CtaBand eyebrow="List your products" title="List Your Products on Kenya Pavilion Dubai." body="Connect your business with export support, market information and potential international buyers.">
+    <Button href="/register/" label="Register Free" variant="primary" />
+    <Button href="/export-consultation/" label="Request a Consultation" variant="ghost-light" />
+  </CtaBand>
 </SitePage>

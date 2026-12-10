@@ -1,25 +1,15 @@
 ---
-const { image, alt, eyebrow, title, body, href } = Astro.props;
+// Carbon-style card: optional photograph on top, hairline frame, flat surface.
+import Icon from './Icon.astro';
+const { id, image, alt = '', eyebrow, title, body, href, linkLabel = 'Explore' } = Astro.props;
+const Tag = href ? 'a' : 'article';
 ---
-{href ? (
-  <a class="photo-tile" href={href}>
-    <img src={image} alt={alt} loading="lazy" />
-    <span class="photo-tile__shade"></span>
-    <span class="photo-tile__copy">
-      {eyebrow && <span class="photo-tile__eyebrow">{eyebrow}</span>}
-      <span class="photo-tile__title">{title}</span>
-      {body && <span class="photo-tile__body">{body}</span>}
-      <span class="photo-tile__link">Explore <span aria-hidden="true">→</span></span>
-    </span>
-  </a>
-) : (
-  <article class="photo-tile">
-    <img src={image} alt={alt} loading="lazy" />
-    <span class="photo-tile__shade"></span>
-    <span class="photo-tile__copy">
-      {eyebrow && <span class="photo-tile__eyebrow">{eyebrow}</span>}
-      <span class="photo-tile__title">{title}</span>
-      {body && <span class="photo-tile__body">{body}</span>}
-    </span>
-  </article>
-)}
+<Tag id={id} class:list={['card', image && 'card--image', href && 'card--link']} href={href}>
+  {image && <img class="card__image" src={image} alt={alt} loading="lazy" decoding="async" />}
+  <span class="card__body">
+    {eyebrow && <span class="card__eyebrow">{eyebrow}</span>}
+    <span class="card__title">{title}</span>
+    {body && <span class="card__text">{body}</span>}
+    {href && <span class="card__link">{linkLabel} <Icon name="arrow-right" /></span>}
+  </span>
+</Tag>

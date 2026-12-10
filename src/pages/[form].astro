@@ -4,7 +4,7 @@ import Header from '../components/Header.astro';
 import Icon from '../components/Icon.astro';
 import forms from '../data/forms.json';
 import { services, formDescriptions } from '../data/options';
-import { media } from '../data/media';
+import { photos } from '../data/media';
 export function getStaticPaths() {
   return forms.map((form) => ({
     params: { form: form.route.slice(1) },
@@ -12,6 +12,15 @@ export function getStaticPaths() {
   }));
 }
 const { form } = Astro.props;
+const formPhotos: Record<string, { src: string; alt: string }> = {
+  register: { src: photos.formRegister.src, alt: 'Workers sorting fresh produce on a packing line' },
+  gold: { src: photos.formGold.src, alt: 'A speaker presenting business results to a small audience' },
+  prime: { src: photos.formPrime.src, alt: 'A worker in safety gear inspecting products on a factory line' },
+  consultation: { src: photos.formConsultation.src, alt: 'Fresh green tea leaves in sunlight' },
+  quote: { src: photos.formQuote.src, alt: 'Two workers loading boxes into a delivery van' },
+  buyer: { src: photos.formBuyer.src, alt: 'Hands sorting fresh tea leaves at a processing table' },
+};
+const formPhoto = formPhotos[form.requestType];
 const autocomplete: Record<string, string> = {
   contactName: 'name',
   company: 'organization',
@@ -20,22 +29,29 @@ const autocomplete: Record<string, string> = {
 };
 ---
 
-<Layout title={form.title + " — Kenya Pavilion Dubai"} description={formDescriptions[form.requestType]} image={form.requestType === "buyer" ? media.meeting : media.coordination}>
+<Layout title={form.title + " — Kenya Pavilion Dubai"} description={formDescriptions[form.requestType]} image={formPhoto?.src ?? photos.heroDubaiCreek.src}>
   <Header simple />
-  <main id="main" class="form-page container">
-    <div class="form-page-photo">
-      <img src={form.requestType === "buyer" ? media.meeting : media.coordination} alt={form.requestType === "buyer" ? "International buyers discussing product sourcing" : "Trade professionals coordinating export documentation and logistics"} loading="lazy" />
-      <div><p class="eyebrow">KENYA PAVILION DUBAI</p><h2>Connect your business to new opportunities.</h2></div>
-    </div>
+  <main id="main" class="form-page">
+    <div class="form-page__inner">
+    <aside class="form-aside">
+      {formPhoto && <figure class="form-aside__image"><img src={formPhoto.src} alt={formPhoto.alt} loading="eager" decoding="async" /></figure>}
+      <p class="eyebrow">Kenya Pavilion Dubai</p>
+      <p class="form-aside__title">Connect your business to new opportunities.</p>
+      <ol class="form-aside__steps">
+        <li>Submit your request</li>
+        <li>The Pavilion team reviews it</li>
+        <li>We advise on eligibility and next steps</li>
+      </ol>
+      <p class="form-aside__help">Questions? <a href="mailto:salat.ali@kenyachamber.or.ke">salat.ali@kenyachamber.or.ke</a></p>
+    </aside>
     <div class="form-shell">
       <div class="form-heading">
         <p class="eyebrow">
-          KENYA PAVILION ·{' '}
           {form.requestType === 'gold'
-            ? 'MEMBERSHIP VERIFICATION'
+            ? 'Membership verification'
             : form.requestType === 'buyer'
-              ? 'INTERNATIONAL BUYER REGISTRATION'
-              : 'EXPORTER SUPPORT'}
+              ? 'International buyer registration'
+              : 'Exporter support'}
         </p>
         <h1>{form.title}</h1>
         <p>{formDescriptions[form.requestType]}</p>
@@ -234,8 +250,8 @@ const autocomplete: Record<string, string> = {
         <Icon name="check-circle" />
         <p class="eyebrow">
           {form.requestType === 'gold'
-            ? 'VERIFICATION REQUEST RECEIVED'
-            : 'REQUEST RECEIVED'}
+            ? 'Verification request received'
+            : 'Request received'}
         </p>
         <h2 id="success-heading">Thank you for reaching out.</h2>
         <p>{form.success}</p>
@@ -246,6 +262,7 @@ const autocomplete: Record<string, string> = {
           Back to Kenya Pavilion <Icon name="arrow-right" />
         </a>
       </section>
+    </div>
     </div>
   </main>
   <script>

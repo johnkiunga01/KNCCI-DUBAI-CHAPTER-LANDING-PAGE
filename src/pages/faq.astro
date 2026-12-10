@@ -1,20 +1,21 @@
 ---
 import SitePage from '../components/SitePage.astro';
 import PageHero from '../components/PageHero.astro';
-import { media } from '../data/media';
+import { photos } from '../data/media';
 ---
 <SitePage
   title="Frequently Asked Questions | Kenya Pavilion Dubai"
   description="Find answers about Kenya Pavilion Dubai membership, free registration, Prime upgrades, KNCCI Gold verification, buyer introductions, export services and trade protection."
-  image={media.meeting}
+  image={photos.heroDubaiCreek.src}
 >
-  <PageHero eyebrow="HELP & INFORMATION" title="Frequently Asked Questions" intro="Find answers about membership, registration, export support, international buyers and the services available through Kenya Pavilion Dubai." image={media.meeting} alt="Business professionals meeting and reviewing information" primaryHref="/register/" primaryLabel="Register Free" secondaryHref="/contact/" secondaryLabel="Contact Us" />
-  <section class="editorial-section editorial-container faq-section">
-    <div class="section-heading">
-      <p class="eyebrow">MEMBERSHIP & TRADE QUESTIONS</p>
+  <PageHero eyebrow="Help & information" title="Frequently Asked Questions" intro="Find answers about membership, registration, export support, international buyers and the services available through Kenya Pavilion Dubai." primaryHref="/register/" primaryLabel="Register Free" image={photos.supportTeam.src} alt="Two support team members working at their desks with headsets" priority={true} secondaryHref="/contact/" secondaryLabel="Contact Us" />
+  <section class="section">
+    <div class="wrap split">
+    <div class="split__lead">
+      <p class="eyebrow">Membership & trade questions</p>
       <h2>What you need to know before joining</h2>
     </div>
-    <div class="faq-list">
+    <div class="faq split__body">
       <details open><summary>What is Kenya Pavilion Dubai?</summary><p>Kenya Pavilion Dubai is a business and trade facilitation platform established to connect Kenyan businesses with international markets, particularly the United Arab Emirates (UAE), the Gulf Cooperation Council (GCC) and other global trading destinations.</p></details>
       <details><summary>Is Basic registration free?</summary><p>Yes. Basic registration is free, but storage, clearance, transport and other services are charged separately.</p></details>
       <details><summary>How do I access Prime benefits?</summary><p>Verified KNCCI Gold members may activate eligible Prime benefits. Other businesses can apply for a paid upgrade subject to Pavilion terms. Request the applicable fee before committing.</p></details>
@@ -25,6 +26,7 @@ import { media } from '../data/media';
       <details><summary>What services can members request?</summary><p>Members can request buyer introductions, buyer verification, warehousing, cold storage, freight forwarding, customs clearance, cargo consolidation, export documentation guidance and last-mile delivery, subject to availability and terms.</p></details>
       <details><summary>Are service discounts applied to all costs?</summary><p>No. Discounts apply to specified eligible services. Duties, taxes, government charges, airline or shipping-line charges and other third-party costs are excluded unless expressly included in your quotation.</p></details>
       <details><summary>Does payment protection automatically insure my shipment?</summary><p>No. Payment protection requires a separate approved arrangement; membership alone does not insure a shipment or guarantee buyer payment.</p></details>
+    </div>
     </div>
   </section>
 </SitePage>

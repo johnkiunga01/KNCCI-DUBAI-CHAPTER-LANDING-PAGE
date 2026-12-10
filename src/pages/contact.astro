@@ -2,47 +2,48 @@
 import SitePage from '../components/SitePage.astro';
 import PageHero from '../components/PageHero.astro';
 import Button from '../components/Button.astro';
-import { media } from '../data/media';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { photos, media } from '../data/media';
 ---
 <SitePage
   title="Contact Kenya Pavilion Dubai | Export Support & Membership Enquiries"
   description="Contact Kenya Pavilion Dubai for membership, export consultations, international buyer enquiries, service quotations, warehousing, logistics and trade-support questions."
-  image={media.dubai}
+  image={photos.businessBay.src}
 >
-  <PageHero eyebrow="CONTACT KENYA PAVILION DUBAI" title="Let's Connect Your Business to New Markets" intro="Contact the Pavilion team for membership enquiries, export consultations, international buyer enquiries and service quotations." image={media.dubai} alt="Dubai commercial skyline" primaryHref="mailto:salat.ali@kenyachamber.or.ke" primaryLabel="Email the Pavilion" secondaryHref="/export-consultation/" secondaryLabel="Request an Export Consultation" />
-  <section class="editorial-section editorial-container contact-layout">
-    <div class="contact-details">
-      <p class="eyebrow">PAVILION CONTACT</p>
-      <h2>Kenya Pavilion</h2>
-      <p>Dubai, United Arab Emirates</p>
-      <a href="tel:+971543858000">+971 54 385 8000</a>
-      <a href="mailto:salat.ali@kenyachamber.or.ke">salat.ali@kenyachamber.or.ke</a>
-      <a href="https://kenyadubaipavilion.com">kenyadubaipavilion.com</a>
-      <img src={media.logo} alt="Kenya National Chamber of Commerce and Industry" loading="lazy" />
-      <a class="text-link" href={media.brochure} download>Download the Pavilion Profile <span aria-hidden="true">↓</span></a>
+  <PageHero eyebrow="Contact Kenya Pavilion Dubai" title="Let's Connect Your Business to New Markets" intro="Contact the Pavilion team for membership enquiries, export consultations, international buyer enquiries and service quotations." image={photos.businessBay.src} alt="Glass towers of Dubai Business Bay at dusk" priority={true} primaryHref="mailto:salat.ali@kenyachamber.or.ke" primaryLabel="Email the Pavilion" secondaryHref="/export-consultation/" secondaryLabel="Request an Export Consultation" />
+  <section class="section">
+    <div class="wrap split">
+      <div class="split__lead">
+        <p class="eyebrow">Pavilion contact</p>
+        <h2>Kenya Pavilion</h2>
+        <p class="lead">Dubai, United Arab Emirates</p>
+      </div>
+      <dl class="contact-list split__body">
+        <div><dt>Telephone</dt><dd><a href="tel:+971543858000">+971 54 385 8000</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:salat.ali@kenyachamber.or.ke">salat.ali@kenyachamber.or.ke</a></dd></div>
+        <div><dt>Website</dt><dd><a href="https://kenyadubaipavilion.com">kenyadubaipavilion.com</a></dd></div>
+        <div><dt>Pavilion profile</dt><dd><a href={media.brochure} download>Download the Pavilion Profile <Icon name="download-simple" /></a></dd></div>
+      </dl>
     </div>
-    <figure class="contact-image"><img src={media.meeting} alt="Business professionals meeting to discuss commercial opportunities" loading="lazy" /></figure>
   </section>
-  <section class="editorial-section editorial-container">
+  <section class="section section--soft">
+    <div class="wrap">
     <div class="section-heading">
-      <p class="eyebrow">HOW CAN WE HELP?</p>
+      <p class="eyebrow">How can we help?</p>
       <h2>Choose the enquiry that matches your needs</h2>
     </div>
-    <div class="contact-request-list">
-      <div><h3>Free Basic registration</h3><p>Start your export journey with free Basic registration.</p><a class="text-link" href="/register/">Register Free <span aria-hidden="true">→</span></a></div>
-      <div><h3>Prime membership</h3><p>Apply for Prime or request KNCCI Gold membership verification.</p><a class="text-link" href="/membership/">Explore membership <span aria-hidden="true">→</span></a></div>
-      <div><h3>Export consultation</h3><p>Share the details of your product, buyer, shipment and destination.</p><a class="text-link" href="/export-consultation/">Request a consultation <span aria-hidden="true">→</span></a></div>
-      <div><h3>Service quotation</h3><p>Request a quotation for storage, delivery, clearance, freight and other participating services.</p><a class="text-link" href="/service-quote/">Get a service quote <span aria-hidden="true">→</span></a></div>
-      <div><h3>International buyer enquiry</h3><p>Tell us what Kenyan products you are looking to source.</p><a class="text-link" href="/buyer-registration/">Register as an international buyer <span aria-hidden="true">→</span></a></div>
+    <div class="cards cards--5">
+      <a class="card card--link" href="/register/"><span class="card__body"><span class="card__title">Free Basic registration</span><span class="card__text">Start your export journey with free Basic registration.</span><span class="card__link">Register Free <Icon name="arrow-right" /></span></span></a>
+      <a class="card card--link" href="/membership/"><span class="card__body"><span class="card__title">Prime membership</span><span class="card__text">Apply for Prime or request KNCCI Gold membership verification.</span><span class="card__link">Explore membership <Icon name="arrow-right" /></span></span></a>
+      <a class="card card--link" href="/export-consultation/"><span class="card__body"><span class="card__title">Export consultation</span><span class="card__text">Share the details of your product, buyer, shipment and destination.</span><span class="card__link">Request a consultation <Icon name="arrow-right" /></span></span></a>
+      <a class="card card--link" href="/service-quote/"><span class="card__body"><span class="card__title">Service quotation</span><span class="card__text">Request a quotation for storage, delivery, clearance, freight and other participating services.</span><span class="card__link">Get a service quote <Icon name="arrow-right" /></span></span></a>
+      <a class="card card--link" href="/buyer-registration/"><span class="card__body"><span class="card__title">International buyer enquiry</span><span class="card__text">Tell us what Kenyan products you are looking to source.</span><span class="card__link">Register as an international buyer <Icon name="arrow-right" /></span></span></a>
+    </div>
     </div>
   </section>
-  <section class="closing-banner closing-banner--compact">
-    <img src={media.port} alt="International shipping containers at a port" loading="lazy" />
-    <div class="closing-banner__copy">
-      <p class="eyebrow">CONNECT • TRADE • GROW</p>
-      <h2>Your Business Deserves a Global Market.</h2>
-      <p>Kenya Pavilion Dubai opens the door.</p>
-      <div class="actions"><Button href="/register/" label="Register Free" variant="white" /><Button href="/buyers/" label="International Buyers" variant="outline" /></div>
-    </div>
-  </section>
+  <CtaBand eyebrow="Connect • Trade • Grow" title="Your Business Deserves a Global Market." body="Kenya Pavilion Dubai opens the door.">
+    <Button href="/register/" label="Register Free" variant="primary" />
+    <Button href="/buyers/" label="International Buyers" variant="ghost-light" />
+  </CtaBand>
 </SitePage>
